@@ -1,3 +1,9 @@
+- name: Build and verify Astro website
+  uses: withastro/action@v6
+  with:
+    package-manager: npm
+    node-version: 24
+    build-cmd: npm run check && npm run build && npm run verify
 
 name: Deploy AWS SBG Website
 
