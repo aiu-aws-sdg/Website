@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+dist/
+.astro/
+release/
+design/state.json
+design/figma-homepage-script.txt
+.env
+.env.*
+!.env.example

@@ -1,0 +1,12 @@
+---
+interface Props { label: string; title: string; accent: string; description: string; }
+const { label, title, accent, description } = Astro.props;
+---
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{label}</span></nav>
+    <p class="eyebrow">{label}</p>
+    <h1>{title}<br /><span>{accent}</span></h1>
+    <p class="page-intro">{description}</p>
+  </div>
+</section>

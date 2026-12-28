@@ -1,0 +1,17 @@
+---
+import Button from './Button.astro';
+import { joiningSteps } from '../../data/site';
+import '../../styles/membership.css';
+interface Props { id?: string; }
+const { id = 'join-steps' } = Astro.props;
+---
+<section id={id} class="membership-flow">
+  <div class="container">
+    <div class="membership-intro"><div><p class="eyebrow">COME AS YOU ARE. BUILD WHAT’S NEXT.</p><h2>Two steps.<br /><span>A whole new circle.</span></h2></div><p>That’s all it takes to join the AWS Student Builder Group at AIU. Complete <strong>both steps</strong> below—we’re looking forward to meeting you.</p></div>
+    <ol class="membership-steps">
+      {joiningSteps.map(step => <li><div class="membership-step-top"><span class="membership-number">{step.number}</span><p class="eyebrow">{step.platform}</p></div><h3>{step.title}</h3><p class="membership-step-copy">{step.description}</p><Button href={step.href} external>{step.action}</Button></li>)}
+    </ol>
+    <div class="membership-perk"><span class="membership-seal" aria-hidden="true">✦</span><div><h3>A little recognition. A new beginning.</h3><p>You will receive a <strong>certificate of membership</strong> upon joining the club. Complete both steps above to become a member.</p></div><span class="membership-perk-label" aria-hidden="true">YOU BELONG HERE.</span></div>
+    <p class="membership-link-note">Both links open in new tabs, so you can keep this page handy.</p>
+  </div>
+</section>

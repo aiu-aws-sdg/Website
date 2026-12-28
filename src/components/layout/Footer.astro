@@ -1,0 +1,12 @@
+---
+import Brand from './Brand.astro';
+import { navigation, site } from '../../data/site';
+---
+<footer id="contact" class="site-footer">
+  <div class="container footer-grid">
+    <div><Brand /><p class="footer-description">A student-driven community.<br />A shared curiosity for the cloud.</p><p class="placeholder-note">Temporary identity treatment · official logo pending</p></div>
+    <div><h2 class="footer-label">EXPLORE</h2><nav aria-label="Footer navigation">{navigation.slice(1).map(item => <a href={item.href}>{item.label}</a>)}<a href="/join">Join Us</a></nav></div>
+    <div><h2 class="footer-label">STAY CONNECTED</h2><nav aria-label="Community channels">{site.socials.map(s => <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>)}<a href={site.builderCenterUrl} target="_blank" rel="noopener noreferrer">AWS Builder Center ↗</a></nav>{site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}<p class="university">{site.university}</p></div>
+  </div>
+  <div class="container footer-bottom"><p>© {new Date().getFullYear()} {site.name}.</p><p>Built with curiosity. Powered by community.</p></div>
+</footer>
