@@ -5,8 +5,6 @@
     node-version: 24
     build-cmd: npm run check && npm run build && npm run verify
 
-name: Deploy AWS SBG Website
-
 on:
   push:
     branches:
