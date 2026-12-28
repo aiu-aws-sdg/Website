@@ -1,0 +1,6 @@
+---
+import Button from './Button.astro';
+interface Props { title?: string; description?: string; }
+const { title = 'Your next chapter starts here.', description = 'Bring your curiosity. Find your community. Build what comes next.' } = Astro.props;
+---
+<section class="container shared-cta"><div><p class="eyebrow">LEARN. BUILD. BELONG.</p><h2>{title}</h2><p>{description}</p></div><Button href="/join">Join Our Community</Button></section>

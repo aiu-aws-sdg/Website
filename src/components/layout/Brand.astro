@@ -1,0 +1,9 @@
+---
+import { site } from '../../data/site';
+interface Props { linked?: boolean; }
+const { linked = true } = Astro.props;
+---
+<a class="brand" href={linked ? '/' : '#top'} aria-label={`${site.name} home`}>
+  <span class="brand-mark" aria-hidden="true">a<span>↗</span></span>
+  <span class="brand-type">AWS <strong>SBG</strong><span class="brand-campus"> · AIU</span><small>STUDENT BUILDER GROUP AT AIU</small></span>
+</a>

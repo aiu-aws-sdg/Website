@@ -1,0 +1,13 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  external?: boolean;
+  current?: boolean;
+}
+const { href, variant = 'primary', external = false, current = false } = Astro.props;
+---
+<a class:list={['button', `button--${variant}`]} href={href} aria-current={current ? 'page' : undefined} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+  <slot />
+  <span aria-hidden="true">{external ? '↗' : '→'}</span>
+</a>

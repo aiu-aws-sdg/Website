@@ -1,0 +1,12 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import CTASection from '../components/ui/CTASection.astro';
+import { site } from '../data/site';
+---
+<MainLayout title={`Contact | ${site.name}`} description="Connect with the AWS Student Builder Group at Albukhary International University for community questions, university enquiries and collaboration opportunities.">
+  <PageHero label="Contact" title="A conversation can be" accent="the start of something." description="Have a question, a collaboration idea or something to share? Here’s where you’ll find our official community contact channels." />
+  <section class="container section contact-grid"><article class="contact-card"><span class="number-tile" aria-hidden="true">01</span><p class="eyebrow">GET IN TOUCH</p><h2>Say hello.</h2><p>For student enquiries, university coordination and collaboration opportunities.</p>{site.email ? <a class="contact-value" href={`mailto:${site.email}`}>{site.email} <span aria-hidden="true">↗</span></a> : <div class="contact-status"><strong>Official email coming soon.</strong><p>Our confirmed contact address will be published here.</p></div>}</article><article class="contact-card"><span class="number-tile" aria-hidden="true">02</span><p class="eyebrow">KEEP IN THE LOOP</p><h2>Stay connected.</h2><p>Community updates, shared discoveries and our next announcements.</p>{site.socials.length ? <nav class="contact-socials" aria-label="Official social media">{site.socials.map(social => <a href={social.url} target="_blank" rel="noopener noreferrer">{social.label} ↗</a>)}</nav> : <div class="contact-status"><strong>Social channels coming soon.</strong><p>Official links will appear once they’re confirmed.</p></div>}</article></section>
+  <section class="container university-panel"><div><p class="eyebrow">OUR CAMPUS COMMUNITY</p><h2>Rooted at AIU.<br />Open to what’s next.</h2></div><div><h3>{site.university}</h3><p>AWS Student Builder Group at AIU</p><p class="placeholder-note">University-based. Student-driven. Connected through curiosity.</p></div></section>
+  <CTASection title="Looking for your community?" description="Explore what membership can offer and find the next step in your cloud journey." />
+</MainLayout>

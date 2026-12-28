@@ -1,0 +1,22 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import EventCard from '../components/events/EventCard.astro';
+import CTASection from '../components/ui/CTASection.astro';
+import Button from '../components/ui/Button.astro';
+import { events } from '../content/events';
+import { site } from '../data/site';
+const now = Date.now();
+const upcoming = events.filter(event => +new Date(event.date) >= now).sort((a,b) => +new Date(a.date)-+new Date(b.date));
+const past = events.filter(event => +new Date(event.date) < now).sort((a,b) => +new Date(b.date)-+new Date(a.date));
+---
+<MainLayout title={`Events | ${site.name}`} description="Discover upcoming workshops, community sessions and past activities from the AWS Student Builder Group at AIU. Register through official Meetup event links.">
+  <PageHero label="Events" title="Step out of the ordinary." accent="Into your next discovery." description="Workshops, shared ideas and opportunities to put your curiosity into practice. Find what’s happening in our community." />
+  <section class="container section" id="upcoming"><SectionHeading label="UP NEXT" title="A little learning. A lot of possibility." />
+    {upcoming.length ? <div class="grid gap-5 md:grid-cols-3 section-cards">{upcoming.map(event => <EventCard event={event} />)}</div> : <div class="events-empty section-cards"><div class="calendar-placeholder" aria-hidden="true"><span>UP NEXT</span><strong>↗</strong><span>STAY CURIOUS</span></div><div><p class="eyebrow orange-text">GOOD THINGS ARE IN THE WORKS</p><h3>Our next chapter is taking shape.</h3><p>No upcoming events have been announced yet. Confirmed dates, locations and registration details will appear here.</p><span class="status-label"><span aria-hidden="true"></span> Check back for the next announcement</span></div></div>}
+    <div class="registration-note"><p>Registration happens on Meetup. Each announced event will link directly to its official registration page.</p>{site.meetupUrl && <Button href={site.meetupUrl} external>Our Meetup Community</Button>}</div>
+  </section>
+  <section class="events-section section"><div class="container"><SectionHeading label="LOOKING BACK" title="The moments we build on." description="Previous workshops and community sessions, gathered in one place." />{past.length ? <div class="grid gap-5 md:grid-cols-3 section-cards">{past.map(event => <EventCard event={event} />)}</div> : <div class="past-empty"><span class="number-tile" aria-hidden="true">↗</span><div><h3>Our story is still being written.</h3><p>Past event recaps and approved photographs will appear here when available.</p></div></div>}</div></section>
+  <CTASection title="Make the next discovery together." />
+</MainLayout>

@@ -1,0 +1,17 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import FeatureCard from '../components/ui/FeatureCard.astro';
+import MembershipSteps from '../components/ui/MembershipSteps.astro';
+import Button from '../components/ui/Button.astro';
+import { features, site } from '../data/site';
+---
+<MainLayout title={`Join Us | ${site.name}`} description="Join the AWS Student Builder Group at AIU in two steps: sign up on AWS Builder Center and join our club on Meetup. Members receive a certificate of membership.">
+  <PageHero label="Join Us" title="Your next chapter." accent="Two simple steps." description="Sign up on AWS Builder Center, then join our club on Meetup. That’s all you need to do to join the community—and you’ll receive a certificate of membership upon joining." />
+  <MembershipSteps />
+  <section class="container section"><SectionHeading label="WHY JOIN?" title="Your next chapter, with good company." /><div class="grid gap-5 md:grid-cols-3 section-cards">{features.map(feature => <FeatureCard {...feature} />)}</div></section>
+  <section class="values-section"><div class="container editorial-grid"><SectionHeading label="WHO CAN JOIN?" title="Different starting points. Shared curiosity." /><div class="editorial-copy"><p>Students at Albukhary International University who are interested in AWS, cloud computing or technology are welcome to join.</p><p>You don’t need prior cloud experience. A willingness to learn, collaborate and support others is a great place to start.</p></div></div></section>
+  <section class="container section"><SectionHeading label="WHAT TO EXPECT" title="A place to put learning into practice." /><ul class="benefits-list">{['Practical workshops and guided exploration','Conversations with students who share your interests','Opportunities to collaborate on community activities','Space to ask questions and share what you learn','A connection to the wider developer community','A certificate of membership upon joining'].map((benefit,index) => <li><span>{String(index+1).padStart(2,'0')}</span>{benefit}</li>)}</ul></section>
+  <section class="container shared-cta"><div><p class="eyebrow">BOTH STEPS DONE?</p><h2>See what we’re building next.</h2><p>Keep an eye on Meetup for announcements, or explore our events page.</p></div><Button href="/events">Explore Our Events</Button></section>
+</MainLayout>
