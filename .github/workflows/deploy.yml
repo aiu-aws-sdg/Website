@@ -1,14 +1,10 @@
+name: Deploy AWS SBG Development Website
 
 on:
   push:
     branches:
       - dev
 
-  pull_request:
-    branches:
-      - main
-      - dev
-  
   workflow_dispatch:
 
 permissions:
@@ -18,18 +14,35 @@ permissions:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
-      - name: Build and verify Astro website
-        uses: withastro/action@v6
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 24
-          build-cmd: npm run check && npm run build && npm run verify
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check project
+        run: npm run check
+
+      - name: Build website
+        run: npm run build
+
+      - name: Verify website
+        run: npm run verify
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
 
   deploy:
-    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
 
