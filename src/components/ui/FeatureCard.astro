@@ -1,9 +1,18 @@
 ---
-interface Props { number: string; tag: string; title: string; description: string; }
+interface Props {
+  number: string;
+  tag: string;
+  title: string;
+  description: string;
+}
+
 const { number, tag, title, description } = Astro.props;
 ---
-<article class="feature-card">
-  <div class="flex items-center justify-between"><span class="number-tile">{number}</span><span class="card-tag">{tag}</span></div>
+<article class="hc-card feature-card reveal">
+  <div class="feature-card-head">
+    <span class="number-tile">{number}</span>
+    <span class="card-tag">{tag}</span>
+  </div>
   <h3>{title}</h3>
   <p>{description}</p>
 </article>

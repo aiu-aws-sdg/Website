@@ -1,12 +1,47 @@
 ---
-interface Props { label: string; title: string; accent: string; description: string; }
-const { label, title, accent, description } = Astro.props;
+import { withBase } from '../../utils/url';
+
+interface Props {
+  label: string;
+  title: string;
+  accent: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+const { label, title, accent, description, image, imageAlt = '' } = Astro.props;
+const resolvedImage = image ? withBase(image) : null;
 ---
-<section class="page-hero">
-  <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{label}</span></nav>
-    <p class="eyebrow">{label}</p>
-    <h1>{title}<br /><span>{accent}</span></h1>
+<section class:list={['page-hero', resolvedImage && 'page-hero--photo']}>
+  {resolvedImage && (
+    <>
+      <img
+        src={resolvedImage}
+        alt={imageAlt}
+        class="page-hero-bg"
+        width="1600"
+        height="720"
+        fetchpriority="high"
+        aria-hidden={imageAlt ? undefined : 'true'}
+      />
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+    </>
+  )}
+  <div class="container page-hero-inner">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={withBase('/')}>Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{label}</span>
+    </nav>
+    <div>
+      <p class="eyebrow">{label}</p>
+    </div>
+    <h1>
+      {title}
+      <br />
+      <span>{accent}</span>
+    </h1>
     <p class="page-intro">{description}</p>
   </div>
 </section>

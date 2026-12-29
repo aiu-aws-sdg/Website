@@ -1,0 +1,90 @@
+---
+import { site } from '../../data/site';
+import { withBase } from '../../utils/url';
+
+interface Props {
+  id?: string;
+  variant?: 'default' | 'on-dark';
+  placeholder?: string;
+}
+
+const {
+  id = 'join-email',
+  variant = 'default',
+  placeholder = 'you@student.aiu.edu.my',
+} = Astro.props;
+
+const confirmedUrl = withBase('/join/confirmed');
+---
+<form
+  class:list={['join-email-bar', variant === 'on-dark' && 'join-email-bar--dark']}
+  data-join-email-form
+  data-confirmed-url={confirmedUrl}
+  data-endpoint={site.joinEmailEndpoint ?? ''}
+>
+  <label for={id} class="sr-only">Your email address</label>
+  <input
+    id={id}
+    name="email"
+    type="email"
+    required
+    autocomplete="email"
+    placeholder={placeholder}
+    class="join-email-input"
+  />
+  <button type="submit" class="button button--ink join-email-submit">
+    <span data-submit-label>Request Join Instructions</span>
+    <span class="button-arrow" aria-hidden="true">→</span>
+  </button>
+</form>
+
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-join-email-form]');
+
+  forms.forEach((form) => {
+    if (form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const input = form.querySelector<HTMLInputElement>('input[type="email"]');
+      const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const label = form.querySelector<HTMLElement>('[data-submit-label]');
+      if (!input || !input.reportValidity()) return;
+
+      const email = input.value.trim();
+      const endpoint = form.dataset.endpoint || '';
+      const confirmedUrl = form.dataset.confirmedUrl || '/join/confirmed';
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (label) label.textContent = 'Sending...';
+
+      let delivered = false;
+      if (endpoint) {
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              email,
+              source: 'AWS Student Builder Group at AIU Website',
+              request: 'Two-step community join instructions',
+            }),
+          });
+          delivered = response.ok;
+        } catch {
+          delivered = false;
+        }
+      }
+
+      try {
+        sessionStorage.setItem('aws-sbg-join-email', email);
+        sessionStorage.setItem('aws-sbg-join-delivered', delivered ? 'live' : 'static');
+      } catch {
+        // Continue to confirmation page even if sessionStorage is restricted.
+      }
+
+      window.location.href = confirmedUrl;
+    });
+  });
+</script>

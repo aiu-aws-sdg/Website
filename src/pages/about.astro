@@ -5,12 +5,80 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import FeatureCard from '../components/ui/FeatureCard.astro';
 import CTASection from '../components/ui/CTASection.astro';
 import { features, site } from '../data/site';
+import { pageVisuals } from '../data/media';
+
+const values = [
+  ['01', 'Curiosity', 'Ask honest questions, explore unfamiliar cloud concepts, and stay eager to learn from scratch.'],
+  ['02', 'Collaboration', 'Share what you discover, debug together, and make space for every perspective in the room.'],
+  ['03', 'Inclusion', 'Welcome students across all AIU faculties, backgrounds, and technical starting points.'],
+  ['04', 'Practice', 'Turn theory into real hands-on deployments by trying, reflecting, and taking the next step.'],
+];
 ---
-<MainLayout title={`About Us | ${site.name}`} description="Get to know the AWS Student Builder Group at AIU: a student-driven community for cloud learning, collaboration and technical growth.">
-  <PageHero label="About Us" title="Curiosity brings us together." accent="Building moves us forward." description="We’re the AWS Student Builder Group at AIU—a student-driven community exploring what’s possible with cloud technology." />
-  <section class="container section editorial-grid"><SectionHeading label="WHO WE ARE" title="A shared starting point. An open horizon." /><div class="editorial-copy"><p>You don’t need a finished idea or years of experience to begin. Our community gives students at Albukhary International University a place to explore AWS, ask questions and learn alongside one another.</p><p>Through practical activities, workshops and conversations, we aim to turn an interest in technology into the confidence to try, create and share.</p></div></section>
-  <section class="container purpose-grid"><article class="purpose-card"><p class="eyebrow">OUR MISSION · DRAFT FOR REVIEW</p><h2>Make room for every curious builder.</h2><p>Help students develop cloud skills through accessible, practical learning and meaningful collaboration.</p></article><article class="purpose-card purpose-card--accent"><p class="eyebrow">OUR VISION · DRAFT FOR REVIEW</p><h2>Grow a community that keeps building.</h2><p>Create a supportive environment where students feel ready to explore new technologies and contribute their ideas.</p></article></section>
-  <section class="container section"><SectionHeading label="WHAT WE DO" title="Learn a little. Try something. Grow together." /><div class="grid gap-5 md:grid-cols-3 section-cards">{features.map(feature => <FeatureCard {...feature} />)}</div></section>
-  <section class="values-section"><div class="container"><SectionHeading label="WHAT WE VALUE" title="Good technology starts with good people." /><div class="values-grid">{[['01','Curiosity','Ask questions. Explore an unfamiliar idea. Keep learning.'],['02','Collaboration','Share what you know and make space for another perspective.'],['03','Inclusion','Welcome different backgrounds, disciplines and experience levels.'],['04','Practice','Learn by trying, reflecting and taking the next small step.']].map(([number,title,description]) => <article><span>{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>
+<MainLayout
+  title={`About Us | ${site.name}`}
+  description="Get to know the AWS Student Builder Group at AIU: a student-driven community for cloud learning, collaboration and technical growth."
+>
+  <PageHero
+    label="About Us"
+    title="Curiosity brings us together."
+    accent="Building moves us forward."
+    description="We are the AWS Student Builder Group at AIU—a student-driven community exploring what is possible with cloud technology at Albukhary International University."
+    image={pageVisuals.aboutBanner}
+  />
+
+  <section class="container section editorial-grid">
+    <div class="reveal">
+      <SectionHeading label="WHO WE ARE" title="A shared starting point. An open horizon." />
+    </div>
+    <div class="editorial-copy reveal">
+      <p>
+        You do not need a finished startup idea or years of engineering experience to begin. Our community gives students at Albukhary International University a welcoming home to explore AWS, ask practical questions, and learn alongside peers.
+      </p>
+      <p>
+        Through hands-on labs, community workshops, and open discussions, we turn curiosity about cloud computing into the confidence to architect, experiment, and share.
+      </p>
+    </div>
+  </section>
+
+  <section class="container purpose-grid">
+    <article class="hc-card purpose-card reveal">
+      <p class="eyebrow">OUR MISSION · DRAFT FOR REVIEW</p>
+      <h2>Make room for every curious builder.</h2>
+      <p>
+        Help students develop practical cloud skills through accessible, hands-on learning and meaningful peer collaboration.
+      </p>
+    </article>
+
+    <article class="hc-card purpose-card purpose-card--accent reveal">
+      <p class="eyebrow">OUR VISION · DRAFT FOR REVIEW</p>
+      <h2>Grow a community that keeps building.</h2>
+      <p>
+        Create a supportive campus environment where students feel ready to explore emerging cloud technologies and contribute their ideas with confidence.
+      </p>
+    </article>
+  </section>
+
+  <section class="container section">
+    <SectionHeading label="WHAT WE DO" title="Learn a little. Build something. Grow together." />
+    <div class="cards-3-grid section-cards">
+      {features.map((feature) => <FeatureCard {...feature} />)}
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <SectionHeading label="COMMUNITY VALUES" title="Great technology starts with great people." />
+      <div class="values-grid">
+        {values.map(([number, title, description]) => (
+          <article class="hc-card reveal">
+            <span>{number}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <CTASection />
 </MainLayout>

@@ -1,17 +1,97 @@
 ---
 import Button from './Button.astro';
-import { joiningSteps } from '../../data/site';
+import JoinEmailBar from './JoinEmailBar.astro';
+import { joiningSteps, site } from '../../data/site';
 import '../../styles/membership.css';
-interface Props { id?: string; }
+
+interface Props {
+  id?: string;
+}
+
 const { id = 'join-steps' } = Astro.props;
 ---
 <section id={id} class="membership-flow">
   <div class="container">
-    <div class="membership-intro"><div><p class="eyebrow">COME AS YOU ARE. BUILD WHAT’S NEXT.</p><h2>Two steps.<br /><span>A whole new circle.</span></h2></div><p>That’s all it takes to join the AWS Student Builder Group at AIU. Complete <strong>both steps</strong> below—we’re looking forward to meeting you.</p></div>
+    <div class="membership-intro reveal">
+      <div>
+        <p class="eyebrow">HOW TO JOIN THE COMMUNITY</p>
+        <h2>
+          Request your invite.
+          <br />
+          <span>Join in two steps.</span>
+        </h2>
+      </div>
+      <p>
+        Enter your email below to receive the <strong>two-step joining instructions</strong> straight to your inbox—plus instant access to our <strong>AIU WhatsApp Community</strong> on the next screen.
+      </p>
+    </div>
+
+    <div class="membership-email-wrap reveal">
+      <JoinEmailBar id={`${id}-email`} variant="on-dark" />
+    </div>
+
     <ol class="membership-steps">
-      {joiningSteps.map(step => <li><div class="membership-step-top"><span class="membership-number">{step.number}</span><p class="eyebrow">{step.platform}</p></div><h3>{step.title}</h3><p class="membership-step-copy">{step.description}</p><Button href={step.href} external>{step.action}</Button></li>)}
+      {joiningSteps.map((step) => (
+        <li class="reveal">
+          <div class="membership-step-top">
+            <span class="membership-number">{step.number}</span>
+            <p class="eyebrow">{step.platform}</p>
+          </div>
+          <h3>{step.title}</h3>
+          <p class="membership-step-copy">{step.description}</p>
+          <Button href={step.href} variant="primary" external>
+            {step.action}
+          </Button>
+        </li>
+      ))}
     </ol>
-    <div class="membership-perk"><span class="membership-seal" aria-hidden="true">✦</span><div><h3>A little recognition. A new beginning.</h3><p>You will receive a <strong>certificate of membership</strong> upon joining the club. Complete both steps above to become a member.</p></div><span class="membership-perk-label" aria-hidden="true">YOU BELONG HERE.</span></div>
-    <p class="membership-link-note">Both links open in new tabs, so you can keep this page handy.</p>
+
+    <div class="membership-perk reveal">
+      <div class="membership-perk-copy">
+        <p class="eyebrow">FOUNDING MEMBERS ONLY · DEADLINE {site.foundingDeadline.toUpperCase()}</p>
+        <h3>Founding Member Certificate of Membership.</h3>
+        <p>
+          The official <strong>certificate of membership</strong> is awarded exclusively to <strong>Founding Members</strong> who complete joining on or before <strong>{site.foundingDeadline}</strong>. Anyone who joins after {site.foundingDeadline} is still welcome in the club, but will not be regarded as a Founding Member.
+        </p>
+      </div>
+
+      <div class="certificate-preview" aria-hidden="true">
+        <div class="certificate-inner">
+          <div class="certificate-top">
+            <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g fill="#A855F7">
+                <rect x="20" y="0" width="10" height="10" />
+                <rect x="40" y="0" width="10" height="10" />
+                <rect x="60" y="0" width="10" height="10" />
+                <rect x="20" y="10" width="50" height="10" />
+                <rect x="20" y="70" width="50" height="10" />
+                <rect x="20" y="80" width="10" height="10" />
+                <rect x="40" y="80" width="10" height="10" />
+                <rect x="60" y="80" width="10" height="10" />
+                <rect x="0" y="20" width="10" height="10" />
+                <rect x="0" y="40" width="10" height="10" />
+                <rect x="0" y="60" width="10" height="10" />
+                <rect x="10" y="20" width="10" height="50" />
+                <rect x="70" y="20" width="10" height="50" />
+                <rect x="80" y="20" width="10" height="10" />
+                <rect x="80" y="40" width="10" height="10" />
+                <rect x="80" y="60" width="10" height="10" />
+              </g>
+            </svg>
+            <span>FOUNDING COHORT</span>
+          </div>
+          <div class="certificate-title">Founding Member Certificate</div>
+          <div class="certificate-org">AWS SBG · Albukhary International University</div>
+          <div class="certificate-foot">
+            <span>FOUNDING MEMBERS ONLY</span>
+            <span>UNTIL 31 JAN 2027</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="membership-link-note">
+      Submitting your email sends both steps and opens your confirmation page with our WhatsApp Community link.
+    </p>
   </div>
 </section>

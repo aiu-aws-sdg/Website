@@ -1,12 +1,59 @@
 ---
 import Brand from './Brand.astro';
 import { navigation, site } from '../../data/site';
+import { withBase } from '../../utils/url';
 ---
 <footer id="contact" class="site-footer">
   <div class="container footer-grid">
-    <div><Brand /><p class="footer-description">A student-driven community.<br />A shared curiosity for the cloud.</p><p class="placeholder-note">Temporary identity treatment · official logo pending</p></div>
-    <div><h2 class="footer-label">EXPLORE</h2><nav aria-label="Footer navigation">{navigation.slice(1).map(item => <a href={item.href}>{item.label}</a>)}<a href="/join">Join Us</a></nav></div>
-    <div><h2 class="footer-label">STAY CONNECTED</h2><nav aria-label="Community channels">{site.socials.map(s => <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>)}<a href={site.builderCenterUrl} target="_blank" rel="noopener noreferrer">AWS Builder Center ↗</a></nav>{site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}<p class="university">{site.university}</p></div>
+    <div>
+      <Brand />
+      <p class="footer-description">
+        A student-driven AWS developer community at {site.university} exploring cloud architecture, hands-on learning, and collaborative building.
+      </p>
+      <div class="footer-badge-row">
+        <span class="meta-chip">Student-Led</span>
+        <span class="meta-chip">Open to All Majors</span>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="footer-label">Explore</h2>
+      <nav aria-label="Footer navigation">
+        {navigation.map((item) => <a href={withBase(item.href)}>{item.label}</a>)}
+        <a href={withBase('/join')}>Join Us</a>
+      </nav>
+    </div>
+
+    <div>
+      <h2 class="footer-label">Community Channels</h2>
+      <nav aria-label="Community channels">
+        {site.socials.map((social) => (
+          <a href={social.url} target="_blank" rel="noopener noreferrer">
+            {social.label} <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+        <a href={site.builderCenterUrl} target="_blank" rel="noopener noreferrer">
+          AWS Builder Center <span aria-hidden="true">↗</span>
+        </a>
+        <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">
+          WhatsApp Community <span aria-hidden="true">↗</span>
+        </a>
+        {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+      </nav>
+    </div>
+
+    <div>
+      <h2 class="footer-label">Campus</h2>
+      <div class="footer-campus-card">
+        <strong>{site.university}</strong>
+        <p>{site.location}</p>
+        <p>{site.name}</p>
+      </div>
+    </div>
   </div>
-  <div class="container footer-bottom"><p>© {new Date().getFullYear()} {site.name}.</p><p>Built with curiosity. Powered by community.</p></div>
+
+  <div class="container footer-bottom">
+    <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+    <p>Built by students. Powered by shared curiosity.</p>
+  </div>
 </footer>

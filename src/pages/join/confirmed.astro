@@ -1,0 +1,109 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import { joiningSteps, site } from '../../data/site';
+import { withBase } from '../../utils/url';
+---
+<MainLayout
+  title={`Join Instructions Sent | ${site.name}`}
+  description="Your two-step AWS Student Builder Group at AIU joining instructions have been requested. Join our WhatsApp Community to connect with fellow AIU builders."
+>
+  <section class="confirmed-stage">
+    <div class="container">
+      <div class="confirmed-card reveal">
+        <div class="confirmed-check" aria-hidden="true">✓</div>
+        <p class="eyebrow">EMAIL CONFIRMATION</p>
+        <h1>Your join instructions are on the way!</h1>
+        <p class="confirmed-lead" id="confirmed-email-text">
+          We’ve queued your two-step joining guide (AWS Builder Center + AIU Meetup) to your inbox.
+        </p>
+
+        <!-- Primary Next Step: Join WhatsApp Community -->
+        <div class="whatsapp-box">
+          <div class="whatsapp-box-copy">
+            <span class="whatsapp-badge">NEXT STEP · CAMPUS CHAT</span>
+            <h2>Join our WhatsApp Community</h2>
+            <p>
+              Say hello to fellow AIU builders, get instant reminders for upcoming AWS workshops, and ask questions while completing your two joining steps.
+            </p>
+            {!site.whatsappConfirmed && (
+              <p class="placeholder-note" style="margin-top: 8px;">
+                WhatsApp invite placeholder · set your official invite link in <code>src/data/site.ts</code>.
+              </p>
+            )}
+          </div>
+          <a
+            href={site.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="button button--whatsapp"
+          >
+            Join WhatsApp Community <span class="button-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Founding Member Deadline Reminder -->
+        <div class="deadline-callout">
+          <strong>Founding Member Certificate Deadline: {site.foundingDeadline}</strong>
+          <p>
+            The official certificate of membership is awarded exclusively to Founding Members who complete both joining steps on or before <strong>{site.foundingDeadline}</strong>. Students joining after that date remain warmly welcome in all activities, though they will not be regarded as Founding Members.
+          </p>
+        </div>
+
+        <!-- Helpful Direct Preview of the Two Steps Emailed -->
+        <div class="confirmed-steps-preview">
+          <p class="eyebrow">INCLUDED IN YOUR EMAIL · 2 STEPS</p>
+          <div class="confirmed-steps-grid">
+            {joiningSteps.map((step) => (
+              <article class="confirmed-step-mini">
+                <div class="feature-card-head">
+                  <span class="number-tile">{step.number}</span>
+                  <span class="card-tag">{step.platform}</span>
+                </div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+                <Button href={step.href} variant="secondary" external>{step.action}</Button>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <p class="placeholder-note" id="confirmed-delivery-note" style="margin-top: 24px;">
+          Didn’t see the email yet? Check your spam folder, or complete both steps directly above while our automated email dispatch is being configured.
+        </p>
+
+        <div class="confirmed-footer-actions">
+          <a class="text-link" href={withBase('/')}>
+            Back to Home <span aria-hidden="true">→</span>
+          </a>
+          <a class="text-link" href={withBase('/events')}>
+            Explore Upcoming Events <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  try {
+    const email = sessionStorage.getItem('aws-sbg-join-email');
+    const delivery = sessionStorage.getItem('aws-sbg-join-delivered');
+    const leadEl = document.getElementById('confirmed-email-text');
+    const noteEl = document.getElementById('confirmed-delivery-note');
+
+    if (email && leadEl) {
+      leadEl.innerHTML = '';
+      leadEl.append('Your two-step joining instructions have been sent to ');
+      const strong = document.createElement('strong');
+      strong.textContent = email;
+      leadEl.append(strong, '. Please check your inbox and join our WhatsApp Community below.');
+    }
+
+    if (delivery === 'live' && noteEl) {
+      noteEl.textContent = 'Instructions dispatched! Check your inbox (and spam/promotions folder just in case).';
+    }
+  } catch {
+    // Keep clean static confirmation copy if sessionStorage is unavailable.
+  }
+</script>

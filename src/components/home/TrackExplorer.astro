@@ -1,0 +1,41 @@
+---
+import { learningTracks } from '../../data/site';
+
+const themes = [
+  'hc-program--purple',
+  'hc-program--orange',
+  'hc-program--teal',
+  'hc-program--blue',
+];
+---
+<div class="hc-programs-grid">
+  {learningTracks.map((track, index) => (
+    <article class:list={['hc-program-card', 'reveal', themes[index % themes.length]]}>
+      <div>
+        <div class="hc-program-head">
+          <span class="hc-program-badge">{track.code}</span>
+          <span class="hc-program-badge">{track.level}</span>
+        </div>
+        <h3 style="margin-top: 18px;">{track.name}</h3>
+        <p style="margin-top: 12px;">{track.summary}</p>
+      </div>
+
+      <div>
+        <div class="hc-program-chips" aria-label={`AWS services in ${track.name}`}>
+          {track.services.map((service) => (
+            <span class="hc-program-chip">{service}</span>
+          ))}
+        </div>
+
+        <p style="margin-top: 16px; font-size: 14.5px; font-weight: 600;">
+          Outcome: {track.outcome}
+        </p>
+
+        <div class="hc-program-cli" style="margin-top: 14px;" aria-label="Sample command">
+          <span aria-hidden="true">$</span>
+          <code>{track.command}</code>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>

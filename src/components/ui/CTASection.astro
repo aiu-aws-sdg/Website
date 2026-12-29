@@ -1,6 +1,23 @@
 ---
 import Button from './Button.astro';
-interface Props { title?: string; description?: string; }
-const { title = 'Your next chapter starts here.', description = 'Bring your curiosity. Find your community. Build what comes next.' } = Astro.props;
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Ready to build what comes next?',
+  description = 'Bring your curiosity, meet fellow AIU builders, and start exploring AWS together in two simple steps.',
+} = Astro.props;
 ---
-<section class="container shared-cta"><div><p class="eyebrow">LEARN. BUILD. BELONG.</p><h2>{title}</h2><p>{description}</p></div><Button href="/join">Join Our Community</Button></section>
+<section class="container shared-cta-wrap">
+  <div class="shared-cta reveal">
+    <div>
+      <p class="eyebrow">LEARN · BUILD · BELONG</p>
+      <h2>{title}</h2>
+      <p>{description}</p>
+    </div>
+    <Button href="/join" variant="contrast">Join Our Community</Button>
+  </div>
+</section>

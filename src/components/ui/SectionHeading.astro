@@ -1,5 +1,10 @@
 ---
-interface Props { label: string; title: string; description?: string; }
+interface Props {
+  label: string;
+  title: string;
+  description?: string;
+}
+
 const { label, title, description } = Astro.props;
 ---
 <div class="section-heading">

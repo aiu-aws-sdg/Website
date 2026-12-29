@@ -1,10 +1,48 @@
 ---
 import type { TeamMember } from '../../content/team';
-interface Props { member: TeamMember; }
-const { member } = Astro.props;
-const initials = member.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('');
+import { withBase } from '../../utils/url';
+
+interface Props {
+  member: TeamMember;
+  featured?: boolean;
+}
+
+const { member, featured = false } = Astro.props;
+const initials = member.name
+  .trim()
+  .split(/\s+/)
+  .slice(0, 2)
+  .map((part) => part[0])
+  .join('');
 ---
-<article class="team-card">
-  {member.image ? <img src={member.image} alt={`Portrait of ${member.name}`} width="480" height="480" loading="lazy" /> : <div class="portrait-placeholder" aria-hidden="true">{initials}</div>}
-  <div class="team-card-copy"><p class="eyebrow">{member.position}</p><h3>{member.name}</h3>{member.biography && <p>{member.biography}</p>}<div class="profile-links">{member.linkedinUrl && <a href={member.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on LinkedIn`}>LinkedIn ↗</a>}{member.githubUrl && <a href={member.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on GitHub`}>GitHub ↗</a>}</div></div>
+<article class:list={['hc-card', 'team-card', 'reveal', featured && 'team-card--featured', `team-card--${member.tier}`]}>
+  <div class="team-card-media">
+    {member.image ? (
+      <img src={withBase(member.image)} alt={`Portrait placeholder for ${member.name}`} width="480" height="480" loading="lazy" />
+    ) : (
+      <div class="portrait-placeholder" aria-hidden="true">{initials}</div>
+    )}
+    <span class:list={['team-tier-badge', `team-tier-badge--${member.tier}`]}>
+      {member.tierLabel}
+    </span>
+  </div>
+  <div class="team-card-copy">
+    <p class="eyebrow">{member.position}</p>
+    <h3>{member.name}</h3>
+    {member.biography && <p>{member.biography}</p>}
+    {(member.linkedinUrl || member.githubUrl) && (
+      <div class="profile-links">
+        {member.linkedinUrl && (
+          <a href={member.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on LinkedIn`}>
+            LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        {member.githubUrl && (
+          <a href={member.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on GitHub`}>
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+    )}
+  </div>
 </article>

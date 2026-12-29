@@ -1,0 +1,168 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import CTASection from '../components/ui/CTASection.astro';
+import Button from '../components/ui/Button.astro';
+import { donation, site } from '../data/site';
+import { pageVisuals } from '../data/media';
+
+const impactItems = [
+  {
+    number: '01',
+    title: 'Hands-on AWS workshops & labs',
+    description: 'Helps keep technical sessions, study circles, and printed learning handouts free for every AIU student.',
+  },
+  {
+    number: '02',
+    title: 'Campus build nights & hackathons',
+    description: 'Supports venue logistics, refreshments, and collaborative student demo days on campus.',
+  },
+  {
+    number: '03',
+    title: 'Community recognition & certificates',
+    description: 'Helps sustain club materials, member recognition, and student-led outreach across faculties.',
+  },
+];
+---
+<MainLayout
+  title={`Donate | ${site.name}`}
+  description="Support the AWS Student Builder Group at Albukhary International University via direct bank transfer. Help fund student-led cloud workshops and community activities."
+>
+  <PageHero
+    label="Donate"
+    title="Fuel student builders"
+    accent="across AIU."
+    description="Your support keeps hands-on cloud workshops, campus build nights, and learning sessions free and welcoming for every student at Albukhary International University."
+    image={pageVisuals.donateHero}
+  />
+
+  <section class="container section donate-grid">
+    <div class="reveal">
+      <SectionHeading
+        label="WHY SUPPORT US"
+        title="Every contribution empowers student learning."
+        description="As a student-led university community, direct transfers go straight toward hosting practical cloud learning experiences."
+      />
+
+      <ul class="donate-impact-list">
+        {impactItems.map((item) => (
+          <li>
+            <span class="number-tile" aria-hidden="true">{item.number}</span>
+            <div>
+              <strong>{item.title}</strong>
+              <p>{item.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="bank-card reveal" id="bank-details">
+      <div class="bank-card-head">
+        <div>
+          <p class="eyebrow">DIRECT BANK TRANSFER</p>
+          <h2 style="font-size: clamp(24px, 2.6vw, 32px); margin-top: 6px;">Official Club Bank Details</h2>
+        </div>
+        <span class="bank-status-pill">
+          {donation.isConfirmed ? 'Verified Club Account' : 'Placeholder · Update Before Launch'}
+        </span>
+      </div>
+
+      <div class="bank-details-list">
+        <div class="bank-row">
+          <div>
+            <span class="bank-row-label">Bank Name</span>
+            <span class="bank-row-value">{donation.bankName}</span>
+          </div>
+        </div>
+
+        <div class="bank-row">
+          <div>
+            <span class="bank-row-label">Account Holder Name</span>
+            <span class="bank-row-value">{donation.accountName}</span>
+          </div>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-value={donation.accountName}
+          >
+            Copy
+          </button>
+        </div>
+
+        <div class="bank-row">
+          <div>
+            <span class="bank-row-label">Account Number</span>
+            <span class="bank-row-value bank-row-value--mono">{donation.accountNumber}</span>
+          </div>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-value={donation.accountNumber}
+          >
+            Copy
+          </button>
+        </div>
+
+        <div class="bank-row">
+          <div>
+            <span class="bank-row-label">SWIFT / BIC Code</span>
+            <span class="bank-row-value">{donation.swiftCode}</span>
+          </div>
+        </div>
+
+        <div class="bank-row">
+          <div>
+            <span class="bank-row-label">Suggested Transfer Reference</span>
+            <span class="bank-row-value bank-row-value--mono">{donation.reference}</span>
+          </div>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-value={donation.reference}
+          >
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <div class="bank-transparency">
+        <strong>Direct transfer only:</strong> This static website does not process credit cards or collect financial data. Transfers happen directly through your banking app.
+        {!donation.isConfirmed && (
+          <div style="margin-top: 8px;">{donation.note}</div>
+        )}
+      </div>
+
+      <div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px;">
+        <Button href="/contact" variant="ink">Request Sponsorship / Receipt Info</Button>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="Want to partner or mentor a workshop?"
+    description="Reach out to our student committee or join our community activities at Albukhary International University."
+  />
+</MainLayout>
+
+<script>
+  const copyButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy-value]');
+  copyButtons.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const value = btn.dataset.copyValue;
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        window.setTimeout(() => {
+          btn.textContent = original || 'Copy';
+        }, 1800);
+      } catch {
+        // Fallback if clipboard API is unavailable
+        btn.textContent = 'Select & Copy';
+      }
+    });
+  });
+</script>

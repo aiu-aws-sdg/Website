@@ -1,54 +1,536 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import Button from '../components/ui/Button.astro';
+import JoinEmailBar from '../components/ui/JoinEmailBar.astro';
 import EventCard from '../components/events/EventCard.astro';
-import BuilderDesk from '../components/home/BuilderDesk.astro';
+import VideoShowcase from '../components/home/VideoShowcase.astro';
 import MembershipSteps from '../components/ui/MembershipSteps.astro';
+import FaqSection from '../components/ui/FaqSection.astro';
 import '../styles/landing.css';
-import { site } from '../data/site';
+import { learningTracks, marqueeItems, site } from '../data/site';
+import { featuredVideo, galleryPhotos, heroSlides, pageVisuals } from '../data/media';
 import { events } from '../content/events';
-const upcoming = events.filter(event => +new Date(event.date) >= Date.now()).sort((a,b) => +new Date(a.date) - +new Date(b.date)).slice(0,3);
-const paths = [
-  { number: '01', title: 'Learn by trying.', copy: 'Get hands-on with AWS and cloud technology. Ask the small questions. Have the big lightbulb moments.', note: 'CURIOSITY WELCOME' },
-  { number: '02', title: 'Build with friends.', copy: 'Turn “what if?” into “look what we made.” Explore ideas with people who are figuring it out, too.', note: 'GOOD COMPANY INCLUDED' },
-  { number: '03', title: 'Grow into what’s next.', copy: 'Find your confidence, share what you learn and make connections beyond your next class.', note: 'YOUR NEXT CHAPTER' },
+import { withBase } from '../utils/url';
+
+const upcoming = events
+  .filter((event) => +new Date(event.date) >= Date.now())
+  .sort((a, b) => +new Date(a.date) - +new Date(b.date))
+  .slice(0, 3);
+
+const wingPhotos = [
+  heroSlides[0],
+  galleryPhotos[1],
+  heroSlides[1],
+  heroSlides[2],
+  galleryPhotos[2],
+  heroSlides[3],
+];
+
+const mosaicPhotos = [
+  heroSlides[0].src,
+  heroSlides[1].src,
+  heroSlides[2].src,
+  heroSlides[3].src,
+  galleryPhotos[1].src,
+  galleryPhotos[2].src,
+  galleryPhotos[3].src,
+  pageVisuals.aboutBanner,
+];
+
+const activityCards = [
+  {
+    title: 'Hands-On Cloud Workshops',
+    description: 'Guided AWS labs where students build and deploy live static sites, IAM policies, and cloud apps step by step.',
+    status: 'Beginner Friendly',
+    action: 'Explore events',
+    href: '/events',
+    image: heroSlides[0].src,
+    tone: '',
+  },
+  {
+    title: 'Serverless Build Nights',
+    description: 'Bring your laptop and ship real Lambda functions, API Gateways, and DynamoDB prototypes with friends.',
+    status: 'Hands-On Labs',
+    action: 'See how to join',
+    href: '/join#join-steps',
+    image: heroSlides[3].src,
+    tone: 'hc26-where-card--orange',
+  },
+  {
+    title: 'Peer Cloud Study Circles',
+    description: 'Small-group tables across AIU where students explore AWS fundamentals, ask questions, and learn together.',
+    status: 'All Majors Welcome',
+    action: 'About our club',
+    href: '/about',
+    image: galleryPhotos[2].src,
+    tone: 'hc26-where-card--teal',
+  },
+  {
+    title: 'Campus Demos & Meetup Sessions',
+    description: 'Share what you built, discover new architectures, and connect through our official AIU Meetup community.',
+    status: 'Meetup Chapter',
+    action: 'Meet the team',
+    href: '/team',
+    image: heroSlides[2].src,
+    tone: 'hc26-where-card--blue',
+  },
 ];
 ---
-<MainLayout title={`${site.name} — Big Ideas, Built Together`} description="A home for curious students at AIU to learn AWS, explore cloud technology and build together. Join through AWS Builder Center and Meetup, and receive a certificate of membership.">
-  <div class="landing-page">
-    <section class="landing-hero" aria-labelledby="hero-title">
-      <div class="container landing-hero-grid">
-        <div class="landing-hero-copy">
-          <h1 id="hero-title">Big ideas.<br /><span>Good company.</span><br /><span class="landing-word">Built together.</span></h1>
-          <p class="landing-hero-description">Your curiosity deserves good company. We’re a community of AIU students learning cloud, trying bold ideas and finding our people along the way.</p>
-          <div class="landing-actions"><Button href="/join#join-steps">Become a builder</Button><a class="landing-secondary" href="/about">Get to know us <span aria-hidden="true">↗</span></a></div>
-          <p class="landing-welcome"><span aria-hidden="true">✦</span> All experience levels. One shared curiosity.</p>
+<MainLayout
+  title={`${site.name} — Where AIU Students Build the Cloud`}
+  description="Official website of the AWS Student Builder Group at Albukhary International University. Explore hands-on AWS tracks, club videos, campus sessions, and join in two steps for a certificate of membership."
+>
+  <!-- ======================================================================
+       1. HACK CLUB 2026 WINGED PHOTO-COLLAGE HERO + LAVENDER POSTCARD WAVE
+       ====================================================================== -->
+  <section class="hc26-hero" aria-labelledby="hero-title" data-hero-parallax>
+    <!-- Ambient Drifting Aurora & Floating AWS SBG Chip Nodes -->
+    <div class="hero-motion-layer" aria-hidden="true">
+      <div class="hero-orb hero-orb--violet"></div>
+      <div class="hero-orb hero-orb--cyan"></div>
+      <div class="hero-orb hero-orb--orange"></div>
+      {[1, 2, 3, 4].map((n) => (
+        <svg class={`hero-chip-float hero-chip-float--${n}`} viewBox="0 0 90 90" fill="none">
+          <g fill="#A855F7">
+            <rect x="20" y="0" width="10" height="10" />
+            <rect x="40" y="0" width="10" height="10" />
+            <rect x="60" y="0" width="10" height="10" />
+            <rect x="20" y="10" width="50" height="10" />
+            <rect x="20" y="70" width="50" height="10" />
+            <rect x="20" y="80" width="10" height="10" />
+            <rect x="40" y="80" width="10" height="10" />
+            <rect x="60" y="80" width="10" height="10" />
+            <rect x="0" y="20" width="10" height="10" />
+            <rect x="0" y="40" width="10" height="10" />
+            <rect x="0" y="60" width="10" height="10" />
+            <rect x="10" y="20" width="10" height="50" />
+            <rect x="70" y="20" width="10" height="50" />
+            <rect x="80" y="20" width="10" height="10" />
+            <rect x="80" y="40" width="10" height="10" />
+            <rect x="80" y="60" width="10" height="10" />
+          </g>
+        </svg>
+      ))}
+    </div>
+
+    <div class="hc26-hero-stage">
+      <!-- Left Floating Photo Wing -->
+      <div class="hc26-wing hc26-wing--left" data-wing="left" aria-hidden="true">
+        <span class="hc26-sticker hc26-sticker--left" data-depth="1.5">AIU · AWS</span>
+        <button type="button" class="hc26-wing-photo hc26-p-l1" data-open-wing="0" data-depth="0.7" tabindex="-1">
+          <img src={withBase(wingPhotos[0].src)} alt="" width="480" height="350" fetchpriority="high" />
+        </button>
+        <button type="button" class="hc26-wing-photo hc26-p-l2" data-open-wing="1" data-depth="1.2" tabindex="-1">
+          <img src={withBase(wingPhotos[1].src)} alt="" width="480" height="350" fetchpriority="high" />
+        </button>
+        <button type="button" class="hc26-wing-photo hc26-p-l3" data-open-wing="2" data-depth="0.9" tabindex="-1">
+          <img src={withBase(wingPhotos[2].src)} alt="" width="480" height="350" />
+        </button>
+      </div>
+
+      <!-- Crisp Centered Editorial Headline & Action Bar -->
+      <div class="hc26-hero-center">
+        <div class="hero-live-roller hero-enter">
+          <span class="hero-roller-dot" aria-hidden="true"></span>
+          <span>Now exploring</span>
+          <span class="hero-roller-window" aria-hidden="true">
+            <span class="hero-roller-track">
+              <span>Cloud Foundations</span>
+              <span>Serverless &amp; APIs</span>
+              <span>DevOps &amp; IaC</span>
+              <span>AI &amp; Data on AWS</span>
+              <span>Cloud Foundations</span>
+            </span>
+          </span>
         </div>
-        <BuilderDesk />
+
+        <h1 id="hero-title" class="hero-enter hero-enter-2">
+          Where <span class="hc26-hero-gradient-word">AIU students</span>
+          <br />
+          build cool stuff.
+        </h1>
+
+        <p class="hc26-hero-sub hero-enter hero-enter-3">
+          <strong>{site.name}</strong> is the student-led cloud community at {site.university} learning AWS and shipping real projects.
+        </p>
+
+        <div class="hc26-hero-form-wrap hero-enter hero-enter-4">
+          <JoinEmailBar id="hero-join-email" />
+        </div>
+
+        <p class="hc26-hero-note hero-enter hero-enter-5">
+          Founding Member certificate of membership closes <strong>{site.foundingDeadline}</strong> · <a href="#videos">Watch club videos</a>
+        </p>
       </div>
-      <div class="container landing-hero-bottom"><span>ALBUKHARY INTERNATIONAL UNIVERSITY</span><a href="#about">A LITTLE SCROLL. A LOT OF POSSIBILITY. <span aria-hidden="true">↓</span></a><span>STUDENT-LED. ALWAYS.</span></div>
-    </section>
 
-    <div class="community-ribbon" aria-label="Learn by doing. Build with friends. Grow together."><div><span>LEARN BY DOING</span><i aria-hidden="true">✳</i><span>BUILD WITH FRIENDS</span><i aria-hidden="true">✳</i><span>GROW TOGETHER</span><i aria-hidden="true">✳</i></div></div>
-
-    <section id="about" class="landing-possibilities">
-      <div class="container">
-        <div class="landing-section-heading"><div><p class="eyebrow">A CLUB? YES. A STARTING POINT? ABSOLUTELY.</p><h2>Find your spark.<br /><em>Then see where it goes.</em></h2></div><p>Whether you’re opening your first cloud tutorial or already tinkering with an idea, there’s a seat for you here. Bring the questions. We’ll bring the community.</p></div>
-        <div class="builder-paths">{paths.map(path => <article><span class="path-number">{path.number}</span><h3>{path.title}</h3><p>{path.copy}</p><span class="path-note">{path.note} <span aria-hidden="true">↗</span></span></article>)}</div>
+      <!-- Right Floating Photo Wing -->
+      <div class="hc26-wing hc26-wing--right" data-wing="right" aria-hidden="true">
+        <span class="hc26-sticker hc26-sticker--right" data-depth="1.5">Hands-On!</span>
+        <button type="button" class="hc26-wing-photo hc26-p-r1" data-open-wing="3" data-depth="0.8" tabindex="-1">
+          <img src={withBase(wingPhotos[3].src)} alt="" width="480" height="350" fetchpriority="high" />
+        </button>
+        <button type="button" class="hc26-wing-photo hc26-p-r2" data-open-wing="4" data-depth="1.3" tabindex="-1">
+          <img src={withBase(wingPhotos[4].src)} alt="" width="480" height="350" fetchpriority="high" />
+        </button>
+        <button type="button" class="hc26-wing-photo hc26-p-r3" data-open-wing="5" data-depth="0.95" tabindex="-1">
+          <img src={withBase(wingPhotos[5].src)} alt="" width="480" height="350" />
+        </button>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="activities" class="container landing-making">
-      <div class="making-art" aria-hidden="true"><div class="making-tape"></div><span class="making-file">a-good-place-to-start.txt</span><div>learn<span>();</span><br />build<span>();</span><br /><em>belong<span>();</span></em></div><p>// no perfect starting point required</p><span class="making-star">✧</span></div>
-      <div class="making-copy"><p class="eyebrow">MORE THAN ANOTHER GROUP CHAT</p><h2>Less “one day.”<br />More <span>“let’s try.”</span></h2><p>Cloud technology is a whole lot more interesting when you have someone to explore it with.</p><ul><li><span>01</span><div><h3>Get your hands on the cloud.</h3><p>Explore AWS through practical learning and workshops.</p></div></li><li><span>02</span><div><h3>Make room for new perspectives.</h3><p>Share ideas, work through questions and learn from one another.</p></div></li><li><span>03</span><div><h3>Find your people on campus.</h3><p>Connect through community sessions and shared curiosity.</p></div></li></ul><a class="text-link" href="/team">Meet the people behind the community <span aria-hidden="true">↗</span></a></div>
-    </section>
+  <!-- KINETIC MARQUEE RIBBON -->
+  <div class="kinetic-strip" aria-label="Community pillars">
+    <div class="kinetic-strip-track">
+      <div class="kinetic-strip-group">
+        {marqueeItems.map((item) => (
+          <span class="kinetic-strip-item">
+            <span>{item}</span>
+            <span class="kinetic-strip-star" aria-hidden="true">✦</span>
+          </span>
+        ))}
+      </div>
+      <div class="kinetic-strip-group" aria-hidden="true">
+        {marqueeItems.map((item) => (
+          <span class="kinetic-strip-item">
+            <span>{item}</span>
+            <span class="kinetic-strip-star">✦</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
 
-    <section id="events" class="landing-events"><div class="container">
-      <div class="landing-section-heading"><div><p class="eyebrow">GET OUT OF YOUR TABS. INTO THE ROOM.</p><h2>Your next<br /><span>“see you there.”</span></h2></div><a class="text-link" href="/events">Explore all events <span aria-hidden="true">↗</span></a></div>
-      {upcoming.length ? <div class="grid gap-5 md:grid-cols-3">{upcoming.map(event => <EventCard event={event} />)}</div> : <div class="landing-event-empty"><div class="event-poster" aria-hidden="true"><span>AN OPEN INVITATION TO</span><strong>stay<br /><em>curious.</em></strong><span>LEARN SOMETHING. MEET SOMEONE.</span><i>✳</i></div><div class="event-invitation"><p class="eyebrow">OUR NEXT CHAPTER IS TAKING SHAPE</p><h3>Good things start<br />with showing up.</h3><p>Confirmed workshops and community sessions will appear here. Join our Meetup club to follow announcements and find your next reason to get together.</p><Button href={site.meetupUrl} external>Find us on Meetup</Button><p class="event-empty-note">No upcoming event dates announced yet.</p></div></div>}
-    </div></section>
+  <!-- ======================================================================
+       2. "IMAGINE A WORLD WHERE YOU BUILT THIS:" 4-CARD SHOWCASE ROW
+       ====================================================================== -->
+  <section id="tracks" class="section">
+    <div class="container">
+      <div class="hc26-imagine-head reveal">
+        <h2>
+          Imagine a world where <span>you built this:</span>
+        </h2>
+        <p>
+          Every student starts right where you are. Here are the hands-on AWS tracks we explore together at AIU.
+        </p>
+      </div>
 
-    <MembershipSteps id="join" />
-    <section class="container landing-signoff"><span aria-hidden="true">✳</span><p>Your next big thing<br />might start with a <em>hello.</em></p><a href="/join#join-steps">Let’s make it happen <span aria-hidden="true">↗</span></a></section>
+      <div class="hc26-carousel">
+        {learningTracks.map((track, index) => (
+          <article class="hc26-project-card motion-tilt reveal">
+            <div class="hc26-project-thumb">
+              <img
+                src={withBase(galleryPhotos[index % galleryPhotos.length].src)}
+                alt={galleryPhotos[index % galleryPhotos.length].alt}
+                width="640"
+                height="400"
+                loading="lazy"
+              />
+              <span class="hc26-project-code">{track.code}</span>
+            </div>
+            <div class="hc26-project-body">
+              <h3>{track.name}</h3>
+              <p>{track.summary}</p>
+              <div class="hc26-project-cli" aria-label="Sample command">
+                <span>$</span> {track.command}<i class="cli-cursor" aria-hidden="true"></i>
+              </div>
+              <div class="hc26-project-foot">
+                <a class="text-link" href={withBase('/join#join-steps')}>
+                  Try this track <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="hc26-section-cta reveal">
+        <Button href="/about" variant="ink">Learn how our community works</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. "IMAGINE A WORLD WHERE YOU WERE HERE:" 2x2 BIG VISUAL ACTIVITY CARDS
+       ====================================================================== -->
+  <section id="events" class="section section--alt">
+    <div class="container">
+      <div class="hc26-imagine-head reveal">
+        <h2>
+          Imagine a world where <span>you were here:</span>
+        </h2>
+        <p>
+          Every workshop and meetup session is free, open to any AIU student, and designed for hands-on learning.
+        </p>
+      </div>
+
+      {upcoming.length ? (
+        <div class="cards-3-grid">
+          {upcoming.map((event) => <EventCard event={event} />)}
+        </div>
+      ) : (
+        <div class="hc26-where-grid">
+          {activityCards.map((card) => (
+            <article class:list={['hc26-where-card', 'motion-tilt', 'reveal', card.tone]}>
+              <img
+                src={withBase(card.image)}
+                alt=""
+                class="hc26-where-bg"
+                width="900"
+                height="560"
+                loading="lazy"
+                aria-hidden="true"
+              />
+              <div class="hc26-where-scrim" aria-hidden="true"></div>
+              <div class="hc26-where-top">
+                <h3>{card.title}</h3>
+                <p>{card.description}</p>
+              </div>
+              <div class="hc26-where-bottom">
+                <Button href={card.href} variant="primary">{card.action}</Button>
+                <span class="hc26-status-pill">{card.status}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      <div class="hc26-section-cta reveal">
+        <Button href="/events" variant="ink">Explore all events &amp; Meetup</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. 3-COLUMN YOUTUBE-STYLE IMPORTANT CLUB VIDEOS ROW
+       ====================================================================== -->
+  <VideoShowcase />
+
+  <!-- ======================================================================
+       5. SHOWSTOPPER PHOTO MOSAIC WALL + FLOATING CENTER VIDEO & JOIN CARD
+       ====================================================================== -->
+  <section class="hc26-mosaic-stage" aria-labelledby="mosaic-join-title">
+    <div class="hc26-mosaic-wall--animated" aria-hidden="true">
+      <div class="mosaic-row mosaic-row--left">
+        {[...mosaicPhotos.slice(0, 4), ...mosaicPhotos.slice(0, 4)].map((src) => (
+          <img src={withBase(src)} alt="" width="480" height="320" loading="lazy" />
+        ))}
+      </div>
+      <div class="mosaic-row mosaic-row--right">
+        {[...mosaicPhotos.slice(4, 8), ...mosaicPhotos.slice(4, 8)].map((src) => (
+          <img src={withBase(src)} alt="" width="480" height="320" loading="lazy" />
+        ))}
+      </div>
+    </div>
+    <div class="hc26-mosaic-vignette" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hc26-floating-card reveal">
+        <h2 id="mosaic-join-title">
+          Imagine a world where <span>you joined AWS SBG:</span>
+        </h2>
+
+        <button
+          type="button"
+          class="hc26-floating-video-btn"
+          data-open-video={featuredVideo.id}
+          aria-label={`Play featured club reel: ${featuredVideo.title}`}
+        >
+          <img
+            src={withBase(featuredVideo.poster)}
+            alt={featuredVideo.posterAlt}
+            width="1000"
+            height="580"
+            loading="lazy"
+          />
+          <span class="hc26-yt-scrim" aria-hidden="true"></span>
+          <span class="hc26-yt-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+            </svg>
+          </span>
+          <span class="hc26-yt-duration">{featuredVideo.duration}</span>
+        </button>
+
+        <div class="hc26-floating-form">
+          <JoinEmailBar id="mosaic-join-email" />
+        </div>
+
+        <p class="hc26-hero-note">
+          We’ll email your 2-step guide &amp; share our WhatsApp Community link · Founding Member cutoff: <strong>{site.foundingDeadline}</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. STACKED FULL-WIDTH DARK PHOTO-BACKDROP HIGHLIGHT BANNERS
+       ====================================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="hc26-imagine-head reveal">
+        <h2>
+          Student-led at AIU. <span>Open to everyone.</span>
+        </h2>
+        <p>AWS Student Builder Group at AIU is free for every student, forever.</p>
+      </div>
+
+      <div class="hc26-banners-stack">
+        <article class="hc26-feature-banner motion-tilt reveal">
+          <img src={withBase(heroSlides[0].src)} alt="" width="900" height="600" loading="lazy" aria-hidden="true" />
+          <div>
+            <h3>Hands-on AWS labs on campus</h3>
+            <p>
+              A welcoming space where you deploy real cloud projects with zero prior experience required—no boring slides, just building alongside curious peers.
+            </p>
+          </div>
+          <Button href="/events" variant="primary">See upcoming sessions</Button>
+        </article>
+
+        <article class="hc26-feature-banner motion-tilt reveal">
+          <img src={withBase(heroSlides[2].src)} alt="" width="900" height="600" loading="lazy" aria-hidden="true" />
+          <div>
+            <h3>Founding Member certificate</h3>
+            <p>
+              Reserved exclusively for Founding Members who complete joining on or before <strong>{site.foundingDeadline}</strong>. Members joining afterward are still welcome, without Founding Member status.
+            </p>
+          </div>
+          <Button href="#join" variant="primary">Request join instructions</Button>
+        </article>
+
+        <article class="hc26-feature-banner motion-tilt reveal">
+          <img src={withBase(pageVisuals.aboutBanner)} alt="" width="900" height="600" loading="lazy" aria-hidden="true" />
+          <div>
+            <h3>Connected to AWS Builder Center</h3>
+            <p>
+              Join a campus community rooted at Albukhary International University and plugged directly into the worldwide AWS developer ecosystem.
+            </p>
+          </div>
+          <Button href="/about" variant="primary">Read our story</Button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       7. SHARED TWO-STEP MEMBERSHIP + CERTIFICATE PREVIEW & FAQ
+       ====================================================================== -->
+  <MembershipSteps id="join" />
+  <FaqSection />
+
+  <!-- Photo Lightbox for Hero Wing Photos -->
+  <div
+    id="wing-photo-modal"
+    class="media-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="wing-modal-title"
+    hidden
+  >
+    <div class="media-modal-dialog">
+      <div class="media-modal-bar">
+        <span id="wing-modal-title" class="media-modal-title">Community Snapshot</span>
+        <button type="button" class="media-modal-close" data-close-wing aria-label="Close photo">×</button>
+      </div>
+      <div class="media-modal-stage">
+        <img id="wing-modal-img" src={withBase(wingPhotos[0].src)} alt={wingPhotos[0].alt} />
+      </div>
+      <div class="media-modal-foot">
+        <span id="wing-modal-caption"></span>
+        <span>Press Esc to close</span>
+      </div>
+    </div>
   </div>
 </MainLayout>
+
+<script define:vars={{ wingPhotos: wingPhotos.map((p) => ({ ...p, src: withBase(p.src) })) }}>
+  const modal = document.getElementById('wing-photo-modal');
+  const imgEl = document.getElementById('wing-modal-img');
+  const titleEl = document.getElementById('wing-modal-title');
+  const captionEl = document.getElementById('wing-modal-caption');
+  const closeBtn = modal?.querySelector('[data-close-wing]');
+
+  const closeWing = () => {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  };
+
+  document.querySelectorAll('[data-open-wing]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-open-wing') || '0');
+      const photo = wingPhotos[idx];
+      if (!photo || !modal || !(imgEl instanceof HTMLImageElement) || !titleEl || !captionEl) return;
+      imgEl.src = photo.src;
+      imgEl.alt = photo.alt;
+      titleEl.textContent = `${photo.tag} · ${photo.title}`;
+      captionEl.textContent = photo.caption;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (closeBtn instanceof HTMLElement) closeBtn.focus();
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeWing);
+  modal?.addEventListener('click', (event) => {
+    if (event.target === modal) closeWing();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal && !modal.hidden) closeWing();
+  });
+</script>
+
+<script>
+  // Silky mouse-depth parallax + scroll curtain opening on Hero photo wings
+  const heroSection = document.querySelector<HTMLElement>('[data-hero-parallax]');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (heroSection && !prefersReduced && window.matchMedia('(pointer: fine)').matches) {
+    const depthItems = Array.from(heroSection.querySelectorAll<HTMLElement>('[data-depth]'));
+    const leftWing = heroSection.querySelector<HTMLElement>('[data-wing="left"]');
+    const rightWing = heroSection.querySelector<HTMLElement>('[data-wing="right"]');
+    let mouseX = 0;
+    let mouseY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let rafId = 0;
+
+    const tick = () => {
+      currentX += (mouseX - currentX) * 0.08;
+      currentY += (mouseY - currentY) * 0.08;
+
+      depthItems.forEach((el) => {
+        const depth = Number(el.dataset.depth || '1');
+        el.style.translate = `${(currentX * depth * 18).toFixed(2)}px ${(currentY * depth * 14).toFixed(2)}px`;
+      });
+
+      if (Math.abs(mouseX - currentX) > 0.002 || Math.abs(mouseY - currentY) > 0.002) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    heroSection.addEventListener('pointermove', (event) => {
+      const rect = heroSection.getBoundingClientRect();
+      mouseX = (event.clientX - rect.left) / rect.width - 0.5;
+      mouseY = (event.clientY - rect.top) / rect.height - 0.5;
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    });
+
+    heroSection.addEventListener('pointerleave', () => {
+      mouseX = 0;
+      mouseY = 0;
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    });
+
+    // Subtle scroll curtain-opening separation on wings
+    const updateScrollWings = () => {
+      const progress = Math.min(1, Math.max(0, window.scrollY / 520));
+      const shift = progress * 46;
+      if (leftWing) leftWing.style.transform = `translate3d(${-shift.toFixed(1)}px, ${(progress * 18).toFixed(1)}px, 0)`;
+      if (rightWing) rightWing.style.transform = `translate3d(${shift.toFixed(1)}px, ${(progress * 18).toFixed(1)}px, 0)`;
+    };
+    window.addEventListener('scroll', updateScrollWings, { passive: true });
+  }
+</script>

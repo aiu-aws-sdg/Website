@@ -6,12 +6,84 @@ import CTASection from '../components/ui/CTASection.astro';
 import TeamCard from '../components/team/TeamCard.astro';
 import { team } from '../content/team';
 import { site } from '../data/site';
+import { pageVisuals } from '../data/media';
+
+const leadership = team.filter((m) => m.tier === 'advisor' || m.tier === 'leader');
+const coreTeam = team.filter((m) => m.tier === 'core');
+const executiveTeam = team.filter((m) => m.tier === 'executive');
+const hasPlaceholders = team.some((m) => m.isPlaceholder);
 ---
-<MainLayout title={`Our Team | ${site.name}`} description="Meet the students behind the AWS Student Builder Group at AIU. Approved committee profiles will be published here.">
-  <PageHero label="Our Team" title="Student-led." accent="Community at heart." description="Behind every shared discovery are people making space for others to learn, connect and build." />
-  <section class="container section"><SectionHeading label="THE CURRENT COMMITTEE" title="The people behind what’s next." description="Meet the students helping bring our community together." />
-    {team.length ? <div class="team-grid section-cards">{team.map(member => <TeamCard member={member} />)}</div> : <div class="committee-empty"><div class="committee-visual" aria-hidden="true"><span>01</span><span>02</span><span>03</span></div><div><p class="eyebrow">PROFILES COMING SOON</p><h3>Good people. A shared purpose.</h3><p>Our committee introduction is on its way. Approved names, roles and photographs will appear here once they’re ready to share.</p><p class="placeholder-note">Profile placeholders · committee details awaiting confirmation.</p></div></div>}
+<MainLayout
+  title={`Our Team | ${site.name}`}
+  description="Meet the Faculty Advisor, Club Leader, Core Team, and Executive Team guiding the AWS Student Builder Group at AIU."
+>
+  <PageHero
+    label="Our Team"
+    title="Student-led."
+    accent="Community at heart."
+    description="Behind every workshop and shared breakthrough are 12 dedicated student builders and our Faculty Advisor making space for AIU students to learn, connect, and build."
+    image={pageVisuals.teamBanner}
+  />
+
+  <!-- TIER 1: FACULTY ADVISOR & CLUB LEADER (2 Centered Spotlight Cards) -->
+  <section class="container section">
+    <div class="team-tier-header reveal">
+      <SectionHeading
+        label="GUIDANCE & LEADERSHIP · 02"
+        title="Faculty Advisor &amp; Club Leader"
+        description="Academic mentorship paired with student leadership steering the AWS Student Builder Group at AIU."
+      />
+    </div>
+    <div class="team-leadership-grid">
+      {leadership.map((member) => <TeamCard member={member} featured />)}
+    </div>
   </section>
-  <section class="container team-principles"><div><p class="eyebrow">BUILT THROUGH PARTICIPATION</p><h2>A community is more than its committee.</h2></div><p>Every question, shared idea and helping hand contributes to the group. You can be part of the community at any point in your learning journey.</p></section>
-  <CTASection title="There’s room for your perspective." />
+
+  <!-- TIER 2: CORE TEAM (5 Members — Centered 3 + 2 Pyramid!) -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="team-tier-header reveal">
+        <SectionHeading
+          label="CORE TEAM · 05"
+          title="Leading workshops, operations &amp; community."
+          description="Five core leads shaping our technical tracks, events, design, membership, and campus outreach."
+        />
+      </div>
+      <div class="team-core-flex">
+        {coreTeam.map((member) => <TeamCard member={member} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- TIER 3: EXECUTIVE TEAM (6 Members — Symmetrical 3 x 2 Grid!) -->
+  <section class="container section">
+    <div class="team-tier-header reveal">
+      <SectionHeading
+        label="EXECUTIVE TEAM · 06"
+        title="Making every session happen."
+        description="Six executive team members powering lab facilitation, logistics, media, study circles, and documentation."
+      />
+    </div>
+    <div class="team-grid">
+      {executiveTeam.map((member) => <TeamCard member={member} />)}
+    </div>
+
+    {hasPlaceholders && (
+      <p class="placeholder-note" style="text-align: center; margin-top: 32px;">
+        Placeholder portraits &amp; role titles shown · update approved member names, biographies, and photos in src/content/team/index.ts.
+      </p>
+    )}
+  </section>
+
+  <section class="container team-principles reveal">
+    <div>
+      <p class="eyebrow">BUILT THROUGH PARTICIPATION</p>
+      <h2>A community is always bigger than its committee.</h2>
+    </div>
+    <p>
+      Every question asked in a workshop, every shared note, and every helping hand strengthens the group. You can contribute meaningfully at any point in your cloud learning journey.
+    </p>
+  </section>
+
+  <CTASection title="There is room for your perspective." />
 </MainLayout>

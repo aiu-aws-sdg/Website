@@ -1,0 +1,163 @@
+---
+import { galleryPhotos } from '../../data/media';
+import { withBase } from '../../utils/url';
+
+const resolvedPhotos = galleryPhotos.map((photo) => ({
+  ...photo,
+  src: withBase(photo.src),
+}));
+---
+<section id="gallery" class="section">
+  <div class="container">
+    <div class="hc-story-grid">
+      <div class="hc-story-copy reveal">
+        <p class="eyebrow">WELCOME TO THE BUILDER PLAYGROUND</p>
+        <h2>
+          Discover the joy of cloud, <span>together.</span>
+        </h2>
+        <p>
+          Every semester at Albukhary International University, curious students gather to turn ideas into real cloud apps—no prior AWS experience required.
+        </p>
+
+        <div class="hc-story-steps">
+          <div class="hc-story-point">
+            <span class="hc-point-badge hc-point-badge--purple" aria-hidden="true">01</span>
+            <div>
+              <h3>Learn by shipping real stuff</h3>
+              <p>Skip dry memorization. Deploy static sites, serverless APIs, and live architectures from day one.</p>
+            </div>
+          </div>
+
+          <div class="hc-story-point">
+            <span class="hc-point-badge hc-point-badge--orange" aria-hidden="true">02</span>
+            <div>
+              <h3>Build with friends across all majors</h3>
+              <p>Meet designers, coders, and curious beginners from every faculty who love figuring things out.</p>
+            </div>
+          </div>
+
+          <div class="hc-story-point">
+            <span class="hc-point-badge hc-point-badge--green" aria-hidden="true">03</span>
+            <div>
+              <h3>Connect with AWS Builder Center</h3>
+              <p>Join our official campus chapter, plug into the global AWS ecosystem, and earn your club certificate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature Hack Club Tilted Polaroids -->
+      <div class="hc-polaroids reveal">
+        {resolvedPhotos.map((photo, index) => (
+          <button
+            type="button"
+            class="hc-polaroid"
+            data-open-photo={String(index)}
+            aria-label={`Open photo: ${photo.title}`}
+          >
+            <div class="hc-polaroid-img">
+              <img src={photo.src} alt={photo.alt} width="800" height="600" loading="lazy" />
+            </div>
+            <span class="hc-polaroid-tag">{photo.tag}</span>
+            <span class="hc-polaroid-caption">{photo.title}</span>
+            <span class="hc-polaroid-sub">{photo.caption}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="media-disclaimer reveal">
+      <span>
+        <strong>Concept placeholder photos:</strong> Click any polaroid to inspect full-screen. Swap with approved AIU campus photography anytime in <code>src/data/media.ts</code>.
+      </span>
+      <a class="text-link" href={withBase('/about')} style="min-height: auto; font-size: 14px;">
+        Read our full story <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div
+    id="photo-modal"
+    class="media-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="photo-modal-title"
+    hidden
+  >
+    <div class="media-modal-dialog">
+      <div class="media-modal-bar">
+        <span id="photo-modal-title" class="media-modal-title">Campus Moment</span>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" class="media-modal-close" data-photo-prev aria-label="Previous photo">←</button>
+          <button type="button" class="media-modal-close" data-photo-next aria-label="Next photo">→</button>
+          <button type="button" class="media-modal-close" data-close-photo aria-label="Close photo viewer">×</button>
+        </div>
+      </div>
+      <div class="media-modal-stage">
+        <img id="photo-modal-img" src={resolvedPhotos[0].src} alt={resolvedPhotos[0].alt} />
+      </div>
+      <div class="media-modal-foot">
+        <span id="photo-modal-caption"></span>
+        <span id="photo-modal-counter"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ galleryPhotos: resolvedPhotos }}>
+  const modal = document.getElementById('photo-modal');
+  const imgEl = document.getElementById('photo-modal-img');
+  const titleEl = document.getElementById('photo-modal-title');
+  const captionEl = document.getElementById('photo-modal-caption');
+  const counterEl = document.getElementById('photo-modal-counter');
+  const closeBtn = modal?.querySelector('[data-close-photo]');
+  const prevBtn = modal?.querySelector('[data-photo-prev]');
+  const nextBtn = modal?.querySelector('[data-photo-next]');
+  let currentIndex = 0;
+  let lastTrigger = null;
+
+  const renderPhoto = (index) => {
+    currentIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+    const item = galleryPhotos[currentIndex];
+    if (!item || !(imgEl instanceof HTMLImageElement) || !titleEl || !captionEl || !counterEl) return;
+    imgEl.src = item.src;
+    imgEl.alt = item.alt;
+    titleEl.textContent = `${item.tag} · ${item.title}`;
+    captionEl.textContent = item.caption;
+    counterEl.textContent = `${currentIndex + 1} / ${galleryPhotos.length}`;
+  };
+
+  const closePhoto = () => {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTrigger instanceof HTMLElement) lastTrigger.focus();
+  };
+
+  document.querySelectorAll('[data-open-photo]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-open-photo') || '0');
+      lastTrigger = btn;
+      renderPhoto(idx);
+      if (modal) {
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (closeBtn instanceof HTMLElement) closeBtn.focus();
+      }
+    });
+  });
+
+  prevBtn?.addEventListener('click', () => renderPhoto(currentIndex - 1));
+  nextBtn?.addEventListener('click', () => renderPhoto(currentIndex + 1));
+  closeBtn?.addEventListener('click', closePhoto);
+  modal?.addEventListener('click', (event) => {
+    if (event.target === modal) closePhoto();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (!modal || modal.hidden) return;
+    if (event.key === 'Escape') closePhoto();
+    if (event.key === 'ArrowLeft') renderPhoto(currentIndex - 1);
+    if (event.key === 'ArrowRight') renderPhoto(currentIndex + 1);
+  });
+</script>

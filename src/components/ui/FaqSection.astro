@@ -1,0 +1,30 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { faqs } from '../../data/site';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'faq' } = Astro.props;
+---
+<section id={id} class="section">
+  <div class="container">
+    <SectionHeading
+      label="FREQUENTLY ASKED QUESTIONS"
+      title="Everything you need to know."
+      description="Clear answers for new AIU students exploring cloud computing for the first time."
+    />
+    <div class="faq-list">
+      {faqs.map((item, index) => (
+        <details class="faq-item reveal" open={index === 0}>
+          <summary>
+            <span>{item.question}</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq-answer">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

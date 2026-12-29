@@ -1,17 +1,32 @@
 ---
 import type { CommunityEvent } from '../../content/events';
 import Button from '../ui/Button.astro';
-interface Props { event: CommunityEvent; }
+import { withBase } from '../../utils/url';
+
+interface Props {
+  event: CommunityEvent;
+}
+
 const { event } = Astro.props;
 const date = new Date(event.date);
 const upcoming = date.getTime() >= Date.now();
 ---
-<article class="feature-card event-card">
-  {event.image && <img src={event.image} alt="" width="640" height="360" loading="lazy" />}
+<article class="hc-card feature-card event-card reveal">
+  {event.image && <img src={withBase(event.image)} alt="" width="640" height="360" loading="lazy" />}
   <p class="eyebrow">{event.category}</p>
   <h3>{event.title}</h3>
   <p>{event.description}</p>
-  <p class="event-meta"><time datetime={event.date}>{new Intl.DateTimeFormat('en-MY', { dateStyle: 'long', timeZone: 'Asia/Kuala_Lumpur' }).format(date)}</time><br />{event.location}</p>
-  {upcoming && event.meetupUrl && <Button href={event.meetupUrl} external>Register on Meetup</Button>}
-  {upcoming && !event.meetupUrl && <p class="placeholder-note">Registration link coming soon.</p>}
+  <p class="event-meta">
+    <time datetime={event.date}>
+      {new Intl.DateTimeFormat('en-MY', { dateStyle: 'long', timeZone: 'Asia/Kuala_Lumpur' }).format(date)}
+    </time>
+    <br />
+    {event.location}
+  </p>
+  {upcoming && event.meetupUrl && (
+    <Button href={event.meetupUrl} external>Register on Meetup</Button>
+  )}
+  {upcoming && !event.meetupUrl && (
+    <p class="placeholder-note">Registration link coming soon.</p>
+  )}
 </article>

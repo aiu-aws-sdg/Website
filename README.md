@@ -63,9 +63,12 @@ The shared joining component is `src/components/ui/MembershipSteps.astro`. It ap
 
 ## Design and assets
 
-Figma was used for the original editable desktop/mobile homepage design and cloud illustration. The local SVG is `public/images/cloud-network.svg`. Manrope and Inter fonts are served locally.
+The redesign synthesizes UI, UX, interaction, and dual-theme design patterns from **65+ student tech clubs, university CS societies, collegiate hackathons, and developer ecosystems** (anchored by Hack Club, MLH, Cornell AppDev, and HackIllinois); see `design/RESEARCH_50_CLUBS.md` and `design/INSPIRATION.md`.
 
-The source and build are current. The redesign takes visual inspiration from Hack Club, with supporting references from MLH and Cornell AppDev; see `design/INSPIRATION.md`. Original copy, layout composition and CSS artwork were created for this site. Other clubs’ photographs, branding, testimonials and statistics were not used.
+- **Official Dual-Theme Brand Identity:** Precision vector SVGs recreating the official AWS SBG · Albukhary International University geometric emblem for dark and light themes are saved in `public/logo/aws-sbg-dark.svg`, `public/logo/aws-sbg-light.svg`, `public/logo/aws-sbg-mark.svg`, and `public/favicon.svg`.
+- **Dark-First with Light Parity:** Includes an accessible dark/light theme switcher in the sticky glass navbar with zero-flash persistence.
+- **Interactive Experience:** Features an interactive Cloud Builder Studio hero with animated AWS serverless topology, cursor-reactive spotlight bento cards, interactive AWS learning tracks, a holographic membership certificate preview, and accessible FAQ accordions.
+- **Fonts:** Manrope and Inter are served locally via `@fontsource`. Original copy, layout composition, and bespoke SVG artwork were created specifically for AIU. Other clubs’ photographs, branding, testimonials, and statistics were not used.
 
 The original Figma reference predates the landing-page redesign. Earlier tool limits prevented syncing final changes; old exports remain under `design/archive/` as historical references.
 
