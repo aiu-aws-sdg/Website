@@ -106,19 +106,43 @@ const allVideos = [resolvedFeatured, ...resolvedImportant];
     titleEl.textContent = `${video.tag} · ${video.title}`;
     noteEl.textContent = video.placeholderNote;
 
+    stage.textContent = '';
+
     if (video.embedUrl) {
-      stage.innerHTML = `<iframe src="${video.embedUrl}" title="${video.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      const iframe = document.createElement('iframe');
+      iframe.src = video.embedUrl;
+      iframe.title = video.title;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      stage.appendChild(iframe);
     } else if (video.mp4Url) {
-      stage.innerHTML = `<video src="${video.mp4Url}" poster="${video.poster}" controls autoplay playsinline></video>`;
+      const el = document.createElement('video');
+      el.src = video.mp4Url;
+      el.poster = video.poster;
+      el.controls = true;
+      el.autoplay = true;
+      el.playsInline = true;
+      stage.appendChild(el);
     } else {
-      stage.innerHTML = `
-        <img src="${video.poster}" alt="${video.posterAlt}" />
-        <div class="modal-placeholder-overlay">
-          <h4>${video.title}</h4>
-          <p>${video.description}</p>
-          <div class="modal-code-hint">Add embedUrl or mp4Url for "${video.id}" in src/data/media.ts</div>
-        </div>
-      `;
+      const img = document.createElement('img');
+      img.src = video.poster;
+      img.alt = video.posterAlt;
+
+      const overlay = document.createElement('div');
+      overlay.className = 'modal-placeholder-overlay';
+
+      const heading = document.createElement('h4');
+      heading.textContent = video.title;
+
+      const desc = document.createElement('p');
+      desc.textContent = video.description;
+
+      const hint = document.createElement('div');
+      hint.className = 'modal-code-hint';
+      hint.textContent = `Add embedUrl or mp4Url for "${video.id}" in src/data/media.ts`;
+
+      overlay.append(heading, desc, hint);
+      stage.append(img, overlay);
     }
 
     modal.hidden = false;
