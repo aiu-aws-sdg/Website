@@ -69,4 +69,4 @@ The source and build are current. The redesign takes visual inspiration from Hac
 
 The original Figma reference predates the landing-page redesign. Earlier tool limits prevented syncing final changes; old exports remain under `design/archive/` as historical references.
 
-See `RELEASE_NOTES.md` for validation results and remaining content/dependency notes. The supplied brief is preserved in `SPECIFICATION.md`.
+See `RELEASE_NOTES.md` for validation results and remaining content/dependency notes. The supplied brief is preserved in `SPECIFICATION.md`
