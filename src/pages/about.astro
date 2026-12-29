@@ -1,16 +1,105 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro';
-import PageHero from '../components/ui/PageHero.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
-import FeatureCard from '../components/ui/FeatureCard.astro';
-import CTASection from '../components/ui/CTASection.astro';
-import { features, site } from '../data/site';
+import MainLayout from "../layouts/MainLayout.astro";
+import PageHero from "../components/ui/PageHero.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import FeatureCard from "../components/ui/FeatureCard.astro";
+import CTASection from "../components/ui/CTASection.astro";
+import { features, site } from "../data/site";
 ---
-<MainLayout title={`About Us | ${site.name}`} description="Get to know the AWS Student Builder Group at AIU: a student-driven community for cloud learning, collaboration and technical growth.">
-  <PageHero label="About Us" title="Curiosity brings us together." accent="Building moves us forward." description="We’re the AWS Student Builder Group at AIU—a student-driven community exploring what’s possible with cloud technology." />
-  <section class="container section editorial-grid"><SectionHeading label="WHO WE ARE" title="A shared starting point. An open horizon." /><div class="editorial-copy"><p>You don’t need a finished idea or years of experience to begin. Our community gives students at Albukhary International University a place to explore AWS, ask questions and learn alongside one another.</p><p>Through practical activities, workshops and conversations, we aim to turn an interest in technology into the confidence to try, create and share.</p></div></section>
-  <section class="container purpose-grid"><article class="purpose-card"><p class="eyebrow">OUR MISSION · DRAFT FOR REVIEW</p><h2>Make room for every curious builder.</h2><p>Help students develop cloud skills through accessible, practical learning and meaningful collaboration.</p></article><article class="purpose-card purpose-card--accent"><p class="eyebrow">OUR VISION · DRAFT FOR REVIEW</p><h2>Grow a community that keeps building.</h2><p>Create a supportive environment where students feel ready to explore new technologies and contribute their ideas.</p></article></section>
-  <section class="container section"><SectionHeading label="WHAT WE DO" title="Learn a little. Try something. Grow together." /><div class="grid gap-5 md:grid-cols-3 section-cards">{features.map(feature => <FeatureCard {...feature} />)}</div></section>
-  <section class="values-section"><div class="container"><SectionHeading label="WHAT WE VALUE" title="Good technology starts with good people." /><div class="values-grid">{[['01','Curiosity','Ask questions. Explore an unfamiliar idea. Keep learning.'],['02','Collaboration','Share what you know and make space for another perspective.'],['03','Inclusion','Welcome different backgrounds, disciplines and experience levels.'],['04','Practice','Learn by trying, reflecting and taking the next small step.']].map(([number,title,description]) => <article><span>{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>
+
+<MainLayout
+  title={`About Us | ${site.name}`}
+  description="Get to know the AWS Student Builder Group at AIU: a student-driven community for cloud learning, collaboration and technical growth.">
+  <PageHero
+    label="About Us"
+    title="Curiosity brings us together."
+    accent="Building moves us forward."
+    description="We’re the AWS Student Builder Group at AIU—a student-driven community exploring what’s possible with cloud technology."
+  />
+  <section class="container section editorial-grid">
+    <SectionHeading
+      label="WHO WE ARE"
+      title="A shared starting point. An open horizon."
+    />
+    <div class="editorial-copy">
+      <p>
+        You don’t need a finished idea or years of experience to begin. Our
+        community gives students at Albukhary International University a place
+        to explore AWS, ask questions and learn alongside one another.
+      </p>
+      <p>
+        Through practical activities, workshops and conversations, we aim to
+        turn an interest in technology into the confidence to try, create and
+        share.
+      </p>
+    </div>
+  </section>
+  <section class="container purpose-grid">
+    <article class="purpose-card">
+      <p class="eyebrow">OUR MISSION · DRAFT FOR REVIEW</p>
+      <h2>Make room for every curious builder.</h2>
+      <p>
+        Help students develop cloud skills through accessible, practical
+        learning and meaningful collaboration.
+      </p>
+    </article>
+    <article class="purpose-card purpose-card--accent">
+      <p class="eyebrow">OUR VISION · DRAFT FOR REVIEW</p>
+      <h2>Grow a community that keeps building.</h2>
+      <p>
+        Create a supportive environment where students feel ready to explore new
+        technologies and contribute their ideas.
+      </p>
+    </article>
+  </section>
+  <section class="container section">
+    <SectionHeading
+      label="WHAT WE DO"
+      title="Learn a little. Try something. Grow together."
+    />
+    <div class="grid gap-5 md:grid-cols-3 section-cards">
+      {features.map((feature) => (
+        <FeatureCard {...feature} />
+      ))}
+    </div>
+  </section>
+  <section class="values-section">
+    <div class="container">
+      <SectionHeading
+        label="WHAT WE VALUE"
+        title="Good technology starts with good people."
+      />
+      <div class="values-grid">
+        {[
+          [
+            "01",
+            "Curiosity",
+            "Ask questions. Explore an unfamiliar idea. Keep learning.",
+          ],
+          [
+            "02",
+            "Collaboration",
+            "Share what you know and make space for another perspective.",
+          ],
+          [
+            "03",
+            "Inclusion",
+            "Welcome different backgrounds, disciplines and experience levels.",
+          ],
+          [
+            "04",
+            "Practice",
+            "Learn by trying, reflecting and taking the next small step.",
+          ],
+        ].map(([number, title, description]) => (
+          <article>
+            <span>{number}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
   <CTASection />
 </MainLayout>

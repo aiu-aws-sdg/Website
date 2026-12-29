@@ -11,7 +11,6 @@ let linkCount = 0;
 
 for (const route of expectedRoutes) {
     const file = path.join(root, route.slice(1), 'index.html');
-
     check(fs.existsSync(file), `Missing route: ${route}`);
     if (!fs.existsSync(file)) continue;
     const html = fs.readFileSync(file, 'utf8');
@@ -23,17 +22,17 @@ for (const route of expectedRoutes) {
     descriptions.add(description);
     check((html.match(/<h1\b/g) ?? []).length === 1, `Expected one h1: ${route}`);
     check(/<html lang="en"/.test(html), `Missing document language: ${route}`);
-
     // check(html.includes(`href="${route}" aria-current="page"`), `Missing active navigation: ${route}`);
-    const base = '/Website';
+    const basePath = '/Website';
     const expectedHref = route === '/'
-        ? `${base}/`
-        : `${base}${route}`;
+        ? `${basePath}/`
+        : `${basePath}${route}`;
 
     check(
         html.includes(`href="${expectedHref}" aria-current="page"`),
         `Missing active navigation: ${route}`
     );
+
 
     check(!/hero-pill|\bSDG\b|\bAIU SBG\b|Student Developer Group/.test(html), `Removed badge or outdated name found: ${route}`);
 
@@ -52,8 +51,18 @@ for (const route of expectedRoutes) {
         const ref = match[1];
         if (/^(?:https?:|mailto:|data:|tel:)/.test(ref)) continue;
         const url = new URL(ref.replaceAll('&amp;', '&'), `https://static.test${route === '/' ? '/' : route + '/'}`);
+        // const pathname = decodeURIComponent(url.pathname);
+        // let target = path.join(root, pathname);
         const pathname = decodeURIComponent(url.pathname);
-        let target = path.join(root, pathname);
+
+        const localPath = pathname === basePath || pathname === `${basePath}/`
+            ? '/'
+            : pathname.startsWith(`${basePath}/`)
+                ? pathname.slice(basePath.length)
+                : pathname;
+
+        let target = path.join(root, localPath);
+
         if (fs.existsSync(target) && fs.statSync(target).isDirectory()) target = path.join(target, 'index.html');
         else if (!path.extname(pathname)) target = path.join(target, 'index.html');
         linkCount++;
