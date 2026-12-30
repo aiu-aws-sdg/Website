@@ -63,7 +63,12 @@ for (const route of expectedRoutes) {
     check(/31 January 2027/.test(html), `Founding member deadline missing on confirmation page`);
   }
 
-  const htmlWithoutScripts = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  let htmlWithoutScripts = html;
+  let previousHtmlWithoutScripts;
+  do {
+    previousHtmlWithoutScripts = htmlWithoutScripts;
+    htmlWithoutScripts = htmlWithoutScripts.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  } while (htmlWithoutScripts !== previousHtmlWithoutScripts);
   for (const match of htmlWithoutScripts.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     const ref = match[1];
     if (/^(?:https?:|mailto:|data:|tel:)/.test(ref)) continue;
