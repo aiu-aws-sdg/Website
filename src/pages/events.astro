@@ -1,14 +1,14 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro';
-import PageHero from '../components/ui/PageHero.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
-import EventCard from '../components/events/EventCard.astro';
-import CTASection from '../components/ui/CTASection.astro';
-import Button from '../components/ui/Button.astro';
-import { events } from '../content/events';
-import { site } from '../data/site';
-import { pageVisuals } from '../data/media';
-import { withBase } from '../utils/url';
+import MainLayout from "../layouts/MainLayout.astro";
+import PageHero from "../components/ui/PageHero.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import EventCard from "../components/events/EventCard.astro";
+import CTASection from "../components/ui/CTASection.astro";
+import Button from "../components/ui/Button.astro";
+import { events } from "../content/events";
+import { site } from "../data/site";
+import { pageVisuals } from "../data/media";
+import { withBase } from "../utils/url";
 
 const now = Date.now();
 const upcoming = events
@@ -18,10 +18,10 @@ const past = events
   .filter((event) => +new Date(event.date) < now)
   .sort((a, b) => +new Date(b.date) - +new Date(a.date));
 ---
+
 <MainLayout
   title={`Events | ${site.name}`}
-  description="Discover upcoming workshops, community sessions and past activities from the AWS Student Builder Group at AIU. Register through official Meetup event links."
->
+  description="Discover upcoming workshops, community sessions and past activities from the AWS Student Builder Group at AIU. Register through official Meetup event links.">
   <PageHero
     label="Events"
     title="Step out of the ordinary."
@@ -31,17 +31,28 @@ const past = events
   />
 
   <section class="container section" id="upcoming">
-    <SectionHeading label="UPCOMING EVENTS" title="A little learning. A lot of possibility." />
+    <SectionHeading
+      label="UPCOMING EVENTS"
+      title="A little learning. A lot of possibility."
+    />
 
     {upcoming.length ? (
       <div class="cards-3-grid section-cards">
-        {upcoming.map((event) => <EventCard event={event} />)}
+        {upcoming.map((event) => (
+          <EventCard event={event} />
+        ))}
       </div>
     ) : (
       <div class="hc-card events-empty section-cards reveal">
-        <div class="calendar-placeholder" style={`background: linear-gradient(180deg, rgba(17,20,34,0.45), rgba(46,16,101,0.82)), url('${withBase(pageVisuals.eventsVisual)}') center / cover no-repeat;`} aria-hidden="true">
+        <div
+          class="calendar-placeholder"
+          style={`background: linear-gradient(180deg, rgba(17,20,34,0.45), rgba(46,16,101,0.82)), url('${withBase(pageVisuals.eventsVisual)}') center / cover no-repeat;`}
+          aria-hidden="true">
           <span>UP NEXT</span>
-          <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg
+            viewBox="0 0 90 90"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
             <g fill="#A855F7">
               <rect x="20" y="0" width="10" height="10" />
               <rect x="40" y="0" width="10" height="10" />
@@ -67,7 +78,9 @@ const past = events
           <p class="eyebrow eyebrow--orange">GOOD THINGS ARE IN THE WORKS</p>
           <h3>Our next chapter is taking shape.</h3>
           <p>
-            No upcoming events have been announced yet. Confirmed dates, campus locations, and Meetup registration buttons will appear right here as soon as sessions are scheduled.
+            No upcoming events have been announced yet. Confirmed dates, campus
+            locations, and Meetup registration buttons will appear right here as
+            soon as sessions are scheduled.
           </p>
           <span class="status-label">
             <span class="status-dot" aria-hidden="true"></span>
@@ -79,10 +92,13 @@ const past = events
 
     <div class="registration-note reveal">
       <p>
-        Event registration is handled externally on Meetup. Every announced workshop links directly to its official Meetup event page.
+        Event registration is handled externally on Meetup. Every announced
+        workshop links directly to its official Meetup event page.
       </p>
       {site.meetupUrl && (
-        <Button href={site.meetupUrl} external>Our Meetup Community</Button>
+        <Button href={site.meetupUrl} external>
+          Our Meetup Community
+        </Button>
       )}
     </div>
   </section>
@@ -96,14 +112,21 @@ const past = events
       />
       {past.length ? (
         <div class="cards-3-grid section-cards">
-          {past.map((event) => <EventCard event={event} />)}
+          {past.map((event) => (
+            <EventCard event={event} />
+          ))}
         </div>
       ) : (
         <div class="past-empty reveal">
-          <span class="number-tile" aria-hidden="true">↗</span>
+          <span class="number-tile" aria-hidden="true">
+            ↗
+          </span>
           <div>
             <h3>Our story is just getting started.</h3>
-            <p>Past event recaps and approved photographs will appear here once sessions have been hosted.</p>
+            <p>
+              Past event recaps and approved photographs will appear here once
+              sessions have been hosted.
+            </p>
           </div>
         </div>
       )}

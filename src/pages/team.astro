@@ -1,22 +1,24 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro';
-import PageHero from '../components/ui/PageHero.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
-import CTASection from '../components/ui/CTASection.astro';
-import TeamCard from '../components/team/TeamCard.astro';
-import { team } from '../content/team';
-import { site } from '../data/site';
-import { pageVisuals } from '../data/media';
+import MainLayout from "../layouts/MainLayout.astro";
+import PageHero from "../components/ui/PageHero.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import CTASection from "../components/ui/CTASection.astro";
+import TeamCard from "../components/team/TeamCard.astro";
+import { team } from "../content/team";
+import { site } from "../data/site";
+import { pageVisuals } from "../data/media";
 
-const leadership = team.filter((m) => m.tier === 'advisor' || m.tier === 'leader');
-const coreTeam = team.filter((m) => m.tier === 'core');
-const executiveTeam = team.filter((m) => m.tier === 'executive');
+const leadership = team.filter(
+  (m) => m.tier === "advisor" || m.tier === "leader",
+);
+const coreTeam = team.filter((m) => m.tier === "core");
+const executiveTeam = team.filter((m) => m.tier === "executive");
 const hasPlaceholders = team.some((m) => m.isPlaceholder);
 ---
+
 <MainLayout
   title={`Our Team | ${site.name}`}
-  description="Meet the Faculty Advisor, Club Leader, Core Team, and Executive Team guiding the AWS Student Builder Group at AIU."
->
+  description="Meet the Faculty Advisor, Club Leader, Core Team, and Executive Team guiding the AWS Student Builder Group at AIU.">
   <PageHero
     label="Our Team"
     title="Student-led."
@@ -35,7 +37,9 @@ const hasPlaceholders = team.some((m) => m.isPlaceholder);
       />
     </div>
     <div class="team-leadership-grid">
-      {leadership.map((member) => <TeamCard member={member} featured />)}
+      {leadership.map((member) => (
+        <TeamCard member={member} featured />
+      ))}
     </div>
   </section>
 
@@ -50,7 +54,9 @@ const hasPlaceholders = team.some((m) => m.isPlaceholder);
         />
       </div>
       <div class="team-core-flex">
-        {coreTeam.map((member) => <TeamCard member={member} />)}
+        {coreTeam.map((member) => (
+          <TeamCard member={member} />
+        ))}
       </div>
     </div>
   </section>
@@ -65,12 +71,15 @@ const hasPlaceholders = team.some((m) => m.isPlaceholder);
       />
     </div>
     <div class="team-grid">
-      {executiveTeam.map((member) => <TeamCard member={member} />)}
+      {executiveTeam.map((member) => (
+        <TeamCard member={member} />
+      ))}
     </div>
 
     {hasPlaceholders && (
       <p class="placeholder-note" style="text-align: center; margin-top: 32px;">
-        Placeholder portraits &amp; role titles shown · update approved member names, biographies, and photos in src/content/team/index.ts.
+        Placeholder portraits &amp; role titles shown · update approved member
+        names, biographies, and photos in src/content/team/index.ts.
       </p>
     )}
   </section>
@@ -81,7 +90,9 @@ const hasPlaceholders = team.some((m) => m.isPlaceholder);
       <h2>A community is always bigger than its committee.</h2>
     </div>
     <p>
-      Every question asked in a workshop, every shared note, and every helping hand strengthens the group. You can contribute meaningfully at any point in your cloud learning journey.
+      Every question asked in a workshop, every shared note, and every helping
+      hand strengthens the group. You can contribute meaningfully at any point
+      in your cloud learning journey.
     </p>
   </section>
 
